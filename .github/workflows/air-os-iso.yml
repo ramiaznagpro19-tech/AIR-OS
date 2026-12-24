@@ -51,7 +51,7 @@ jobs:
         if: always()
         run: |
           sudo chown -R "$USER" resultats
-          tail -n 250 resultats/construction.txt > resultats/c && mv resultats/c resultats/construction.txt
+          { grep -A48 "== paquets" resultats/construction.txt; tail -n 150 resultats/construction.txt; } > resultats/c && mv resultats/c resultats/construction.txt
           ls -l sortie > resultats/taille.txt 2>&1 || true
           cd resultats; echo "${{ github.sha }} ${{ job.status }}" > commit.txt
           git init -q -b essais; git add -A

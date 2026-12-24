@@ -16,7 +16,7 @@ ajout="$(printf '[Unit]\nWants=essai.service\n' | base64 -w0)"
 commun=(-machine q35,accel=kvm:tcg -cpu max -smp 4 -m 6144 -display none -device virtio-vga,xres=1366,yres=768
     -device virtio-net,netdev=n -netdev user,id=n -device intel-hda -device hda-duplex -device virtio-rng-pci
     -cdrom "$iso" -boot d)
-fw="$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)"
+fw="$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1 || true)"
 cp "${fw/CODE/VARS}" "$T/vars.fd"
 photo() { echo "screendump $T/x.ppm" | socat - "UNIX-CONNECT:$T/mon" >/dev/null; sleep 1; convert "$T/x.ppm" "$1"; }
 

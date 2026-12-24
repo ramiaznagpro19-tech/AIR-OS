@@ -90,7 +90,9 @@ packagekit-qt6
 firefox
 firefox-i18n-fr
 vlc
-vlc-plugins-all
+vlc-plugins-base
+vlc-plugins-video-output
+vlc-plugin-ffmpeg
 # --- programmes Windows (.exe) : Proton, Wine, Steam ---
 umu-launcher
 wine

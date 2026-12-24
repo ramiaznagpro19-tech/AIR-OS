@@ -43,5 +43,26 @@ qemu-system-x86_64 "${commun[@]}" -monitor "unix:$T/mon,server,nowait" & vm=$!
 sleep 4; photo "$R/9-menu-bios.png" || true
 sleep 100; photo "$R/9-bureau-bios.png" || true
 kill $vm 2>/dev/null || true; wait $vm 2>/dev/null || true
+# Comme dans AIR Box sur telephone : processeur entierement emule, 3 Go, ecran portrait. Informatif.
+echo "== MOBILE"
+rm -f "$T"/{fini,resultats.txt}; cat > "$T/dans-la-vm.sh" <<'V'
+#!/bin/bash
+until pgrep -u air -f air-configuration >/dev/null; do sleep 3; done
+echo "NOTE  mobile : configuration affichee $(cut -d. -f1 /proc/uptime) s apres le demarrage" > /run/t/resultats.txt
+sleep 60; echo "NOTE  mobile : memoire utilisee $(free -m | awk '/Mem/{print $3"/"$2}') Mo" >> /run/t/resultats.txt
+touch /run/t/photo.m1-configuration; sleep 15
+pkill -u air -f air-configuration; sleep 40; touch /run/t/photo.m2-bureau; sleep 15; touch /run/t/fini
+V
+qemu-system-x86_64 -machine q35,accel=tcg,thread=multi -cpu max -smp 4 -m 3072 -display none -device virtio-vga,xres=720,yres=1280 \
+    -device virtio-net,netdev=n -netdev user,id=n -cdrom "$iso" -boot d \
+    -smbios "type=11,value=io.systemd.credential.binary:systemd.extra-unit.essai.service=$unite,value=io.systemd.credential.binary:systemd.unit-dropin.multi-user.target=$ajout" \
+    -virtfs "local,path=$T,mount_tag=essai,security_model=none" -monitor "unix:$T/mon,server,nowait" & vm=$!
+fin=$((SECONDS + 1500))
+while (( SECONDS < fin )) && kill -0 $vm 2>/dev/null && [[ ! -e $T/fini ]]; do
+    for f in "$T"/photo.*; do [[ -e $f ]] || continue; photo "$R/${f##*/photo.}.png" || true; rm -f "$f"; done; sleep 2
+done
+[[ -e $T/fini ]] || { photo "$R/m-bloque.png" || true; echo "NOTE  mobile : bureau non atteint en 25 minutes" >> "$T/resultats.txt"; }
+kill $vm 2>/dev/null || true; wait $vm 2>/dev/null || true
+cat "$T/resultats.txt" >> "$R/resultats.txt"
 cat "$R/resultats.txt"
 ! grep -q '^ECHEC' "$R/resultats.txt"

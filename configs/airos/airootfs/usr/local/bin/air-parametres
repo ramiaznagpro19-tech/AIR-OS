@@ -92,7 +92,8 @@ class Systeme(QObject):
 
     @pyqtProperty(str, constant=True)
     def version(self):
-        return lire("/etc/os-release", "PRETTY_NAME") or "AIR OS 1"
+        nom = lire("/etc/os-release", "PRETTY_NAME")
+        return nom if nom.startswith("AIR OS") else "AIR OS 1"
 
     @pyqtProperty("QVariantList", constant=True)
     def details(self):

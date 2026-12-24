@@ -5,6 +5,7 @@ set -euo pipefail
 ici="$(cd "$(dirname "$0")" && pwd)"; iso="$1"; R="$(realpath -m "$2")"; T="$(mktemp -d)"; mkdir -p "$R" "$T/bin"; chmod 755 "$T"
 printf '#include <stdio.h>\nint main(void){puts("linux-ok");return 0;}\n' | gcc -x c -static -o "$T/bin/bonjour-linux" -
 x86_64-w64-mingw32-gcc -static -o "$T/bin/bonjour.exe" "$ici/bonjour.c"
+(cd "$T/bin" && wixl -o essai.msi "$ici/essai.wxs")
 printf '#!/bin/sh\necho run-ok\n' > "$T/bin/essai.run"
 curl -fsSL -o "$T/bin/essai.AppImage" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
 cp "$ici/dans-la-vm.sh" "$T/"

@@ -1,0 +1,50 @@
+#!/usr/bin/python3
+"""Applique au système les choix de la configuration AIR OS (lancé avec sudo, JSON sur l'entrée)."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+
+def executer(*cmd, entree=None):
+    r = subprocess.run(cmd, input=entree, text=True, capture_output=True)
+    if r.returncode:
+        raise SystemExit(f"{cmd[0]} : {(r.stderr or r.stdout).strip()[-200:]}")
+
+
+def main():
+    c = json.load(sys.stdin)
+    utilisateur = os.environ.get("SUDO_USER", "air")
+    if not re.fullmatch(r"[a-z]{2,3}_[A-Z]{2}(@[a-z]+)?", c["locale"]) or not os.path.isfile("/usr/share/i18n/locales/" + c["locale"]):
+        raise SystemExit("langue inconnue")
+    if not re.fullmatch(r"[a-z]+", c["clavier"]) or not re.fullmatch(r"[a-z0-9_-]*", c["variante"]):
+        raise SystemExit("clavier inconnu")
+    if not re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?", c["hote"]) or len(c["hote"]) > 63:
+        raise SystemExit("nom d'appareil invalide")
+    if ".." in c["fuseau"] or not os.path.isfile("/usr/share/zoneinfo/" + c["fuseau"]):
+        raise SystemExit("fuseau inconnu")
+    if c["pin"] and not re.fullmatch(r"[0-9]{4,8}", c["pin"]):
+        raise SystemExit("code PIN invalide")
+
+    ligne = c["locale"] if "@" not in c["locale"] else c["locale"].split("@")[0]
+    suffixe = c["locale"][len(ligne):]
+    voulue = f"{ligne}.UTF-8{suffixe}"
+    generees = subprocess.run(["locale", "-a"], text=True, capture_output=True).stdout.lower()
+    if f"{ligne}.utf8{suffixe}".lower() not in generees:
+        with open("/etc/locale.gen", "a", encoding="utf8") as f:
+            f.write(f"{voulue if not suffixe else c['locale']} UTF-8\n")
+        executer("locale-gen")
+        if suffixe:
+            voulue = c["locale"]
+    executer("localectl", "set-locale", "LANG=" + voulue)
+    executer("localectl", "--no-convert", "set-x11-keymap", c["clavier"], "", c["variante"])
+    executer("hostnamectl", "set-hostname", "--static", c["hote"])
+    executer("hostnamectl", "set-hostname", "--pretty", c["nom"])
+    executer("timedatectl", "set-timezone", c["fuseau"])
+    if c["pin"]:
+        executer("chpasswd", entree=f"{utilisateur}:{c['pin']}\n")
+    print(voulue)
+
+
+main()

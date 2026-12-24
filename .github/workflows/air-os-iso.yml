@@ -40,7 +40,7 @@ jobs:
       - name: Outils d'essai
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq qemu-system-x86 ovmf socat imagemagick gcc-mingw-w64-x86-64
+          sudo apt-get install -yq qemu-system-x86 ovmf socat imagemagick gcc-mingw-w64-x86-64 wixl
           sudo chmod 666 /dev/kvm || true
 
       - name: Essai reel, demarrage UEFI et BIOS

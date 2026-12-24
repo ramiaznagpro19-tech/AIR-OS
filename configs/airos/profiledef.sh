@@ -23,5 +23,7 @@ file_permissions=(
   ["/root"]="0:0:750"
   ["/usr/local/bin/air-run"]="0:0:755"
   ["/usr/local/bin/air-parametres"]="0:0:755"
+  ["/usr/local/bin/air-configuration"]="0:0:755"
+  ["/usr/local/bin/air-configurer-systeme"]="0:0:755"
   ["/usr/local/bin/air-os-marque"]="0:0:755"
 )

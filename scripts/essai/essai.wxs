@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Essai AIR OS" Version="1.0.0" Language="1033" Manufacturer="AIR OS" UpgradeCode="6d2c1b8e-3f0a-4c57-9b7e-1a5e0d7c4f21">
+    <Package InstallerVersion="200" Compressed="yes"/>
+    <Media Id="1" Cabinet="a.cab" EmbedCab="yes"/>
+    <Directory Id="TARGETDIR" Name="SourceDir"><Directory Id="ProgramFilesFolder"><Directory Id="INSTALLDIR" Name="EssaiAirOs">
+      <Component Id="C" Guid="0b7b1a52-9d53-4f43-8a51-6a2f3c1d9e10"><File Id="F" Name="bonjour.exe" Source="bonjour.exe" KeyPath="yes"/></Component>
+    </Directory></Directory></Directory>
+    <Feature Id="T" Level="1"><ComponentRef Id="C"/></Feature>
+  </Product>
+</Wix>

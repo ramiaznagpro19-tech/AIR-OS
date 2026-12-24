@@ -16,7 +16,19 @@ verif "nom du systeme AIR OS 1" grep -q 'PRETTY_NAME="AIR OS 1"' /etc/os-release
 verif "nom de l'appareil" test "$(hostname)" = air-os
 verif "volume nomme AIR_OS_1" test -e /dev/disk/by-label/AIR_OS_1
 verif "theme AIR OS applique" utilisateur sh -c 'test "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)" = AirOsClair'
-photo 1-bureau
+verif "configuration ouverte au demarrage" pgrep -u air -f air-configuration
+photo 1-configuration
+pkill -u air -f air-configuration
+C='"langue":"fr","clavier":"fr","nom":"PC de Rami","pin":"4821","fuseau":"Europe/Brussels","apps":["Firefox","VLC","Discord","Gmail","Steam","YouTube"]'
+fond air-configuration "--automatique={$C,\"etape\":6}"; photo 1-configuration-applis 5
+pkill -u air -f air-configuration
+fond air-configuration "--automatique={$C}"; photo 1-configuration-fin 20
+verif "configuration : nom" test "$(hostnamectl hostname)" = pc-de-rami
+verif "configuration : fuseau" test "$(readlink /etc/localtime | sed 's/.*zoneinfo.//')" = Europe/Brussels
+verif "configuration : code PIN" sh -c 'getent shadow air | cut -d: -f2 | grep -q "^\$"'
+verif "configuration : terminee" test -e /home/air/.config/air-os-configure
+pkill -u air -f air-configuration
+photo 1-bureau 4
 utilisateur busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu >/dev/null 2>&1
 photo 2-menu 6
 utilisateur busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu >/dev/null 2>&1
@@ -43,11 +55,12 @@ D=/home/air/essai; install -d -o air -g air $D; cp $T/bin/* $D/; chown -R air: $
 verif "Linux : binaire ELF" utilisateur sh -c "air-run --oui $D/bonjour-linux | grep -q linux-ok"
 verif "Linux : .run" utilisateur sh -c "env -u DISPLAY -u WAYLAND_DISPLAY air-run --oui $D/essai.run | grep -q run-ok"
 verif "Linux : AppImage" utilisateur sh -c "air-run --oui $D/essai.AppImage --version"
-verif "type .exe reconnu" utilisateur sh -c "xdg-mime query default application/vnd.microsoft.portable-executable | grep -q air-run-windows"
 verif "Windows : .exe avec Wine" timeout 300 systemd-run --quiet --user --machine=air@ --collect --pipe --wait -- sh -c "cd $D && air-run --oui --moteur wine $D/bonjour.exe; grep -q exe-ok $D/exe-ok.txt"
 rm -f $D/exe-ok.txt
 verif "Windows : .exe avec Proton" timeout 1200 systemd-run --quiet --user --machine=air@ --collect --pipe --wait -- sh -c "air-run --oui --moteur proton $D/bonjour.exe > /tmp/proton.log 2>&1; grep -q exe-ok $D/exe-ok.txt || { tail -c 300 /tmp/proton.log; exit 1; }"
-cp /tmp/proton.log $T/ 2>/dev/null
+verif "Windows : .msi avec Proton" timeout 400 systemd-run --quiet --user --machine=air@ --collect --pipe --wait -- sh -c "air-run --oui --moteur proton $D/essai.msi /qn > /tmp/msi.log 2>&1; find ~/.local/share/air-os/windows/proton -path '*EssaiAirOs/bonjour.exe' | grep -q . || { tail -c 300 /tmp/msi.log; exit 1; }"
+verif ".msi et .exe : Proton par defaut" utilisateur sh -c "test \"\$(xdg-mime query default application/x-msi)\" = air-run-windows.desktop && test \"\$(xdg-mime query default application/vnd.microsoft.portable-executable)\" = air-run-windows.desktop"
+cp /tmp/proton.log /tmp/msi.log $T/ 2>/dev/null
 fond air-run --oui --moteur proton /home/air/.local/share/air-os/windows/proton/drive_c/windows/system32/notepad.exe; photo 8-exe 25; pkill -u air -f notepad
 echo "NOTE  services en echec : $(systemctl --failed --no-legend --plain | awk '{print $1}' | tr '\n' ' ')" >> $R
 echo "NOTE  memoire utilisee : $(free -m | awk '/Mem/{print $3}') Mo" >> $R

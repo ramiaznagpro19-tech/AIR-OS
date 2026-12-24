@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Configuration AIR OS
+Exec=/usr/local/bin/air-configuration
+Icon=air-os
+Categories=Settings;

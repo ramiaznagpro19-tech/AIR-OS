@@ -1,0 +1,144 @@
+#!/usr/bin/python3
+"""Première configuration AIR OS, sur le modèle de l'écran d'installation HTML."""
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import unicodedata
+
+from PyQt6.QtCore import QLocale, QObject, QProcess, QTimeZone, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
+from PyQt6.QtGui import QGuiApplication, QIcon
+from PyQt6.QtQml import QQmlApplicationEngine
+
+DOSSIER = os.environ.get("AIR_CONFIGURATION", "/usr/share/air-os/configuration")
+TEMOIN = os.path.expanduser("~/.config/air-os-configure")
+LANCEURS = {
+    "Firefox": "firefox.desktop", "VLC": "vlc.desktop", "Discord": "air-discord.desktop",
+    "Gmail": "air-gmail.desktop", "Steam": "steam.desktop", "YouTube": "air-youtube.desktop",
+}
+
+
+def config(fichier, groupe, cle, valeur):
+    subprocess.run(["kwriteconfig6", "--notify", "--file", fichier, "--group", groupe, "--key", cle, valeur], check=True, timeout=20)
+
+
+class Outils(QObject):
+    fini = pyqtSignal(str)  # vide = réussi, sinon message
+    auto = pyqtSignal(str)
+
+    def __init__(self):
+        super().__init__()
+        with open(DOSSIER + "/donnees.json", encoding="utf8") as f:
+            self._donnees = json.load(f)
+        self._langue_depart = os.environ.get("LANG", "")[:2]
+        self._relancer = False
+        self._processus = None
+
+    @pyqtProperty("QVariant", constant=True)
+    def donnees(self):
+        return self._donnees
+
+    @pyqtProperty("QVariantList", constant=True)
+    def fuseaux(self):
+        zones = [bytes(z).decode() for z in QTimeZone.availableTimeZoneIds()]
+        return sorted(z for z in zones if re.match(r"(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)/", z))
+
+    @pyqtProperty(str, constant=True)
+    def fuseauActuel(self):
+        return bytes(QTimeZone.systemTimeZoneId()).decode()
+
+    @pyqtSlot(result=bool)
+    def enLigne(self):
+        r = subprocess.run(["nmcli", "-t", "-f", "STATE", "general"], capture_output=True, text=True)
+        return r.stdout.startswith("connected")
+
+    @pyqtSlot()
+    def ouvrirReseau(self):
+        QProcess.startDetached("kcmshell6", ["kcm_networkmanagement"])
+
+    def _locale(self, code):
+        for essai in (QLocale(code).name(), code + "_" + code.upper()):
+            if os.path.isfile("/usr/share/i18n/locales/" + essai):
+                return essai
+        return "en_US"
+
+    @pyqtSlot(str)
+    def appliquer(self, texte):
+        choix = json.loads(texte)
+        ascii_ = unicodedata.normalize("NFKD", choix["nom"]).encode("ascii", "ignore").decode().lower()
+        hote = re.sub(r"[^a-z0-9]+", "-", ascii_).strip("-") or "air-os"
+        clavier, _, variante = choix["clavier"].partition(":")
+        locale = self._locale(choix["langue"])
+        demande = json.dumps({"locale": locale, "clavier": clavier, "variante": variante, "hote": hote,
+                              "nom": choix["nom"], "fuseau": choix["fuseau"], "pin": choix["pin"]})
+        p = self._processus = QProcess(self)
+        p.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+
+        def termine(code, *_):
+            sortie = bytes(p.readAllStandardOutput()).decode("utf8", "replace").strip()
+            if code:
+                self.fini.emit(sortie or "La configuration a échoué.")
+                return
+            try:
+                self._session(sortie.splitlines()[-1], clavier, variante, choix["apps"])
+            except (subprocess.SubprocessError, OSError) as e:
+                self.fini.emit(str(e)[-200:])
+                return
+            self._relancer = choix["langue"] != self._langue_depart
+            self.fini.emit("")
+
+        p.finished.connect(termine)
+        p.errorOccurred.connect(lambda _e: self.fini.emit("Impossible d'appliquer la configuration."))
+        p.start("sudo", ["-n", "/usr/local/bin/air-configurer-systeme"])
+        p.write(demande.encode())
+        p.closeWriteChannel()
+
+    def _session(self, langue, clavier, variante, apps):
+        config("plasma-localerc", "Formats", "LANG", langue)
+        config("plasma-localerc", "Translations", "LANGUAGE", langue.split(".")[0])
+        config("kxkbrc", "Layout", "Use", "true")
+        config("kxkbrc", "Layout", "LayoutList", clavier)
+        config("kxkbrc", "Layout", "VariantList", variante)
+        subprocess.run(["busctl", "--user", "emit", "/Layouts", "org.kde.keyboard", "reloadConfig"], timeout=20)
+        lanceurs = json.dumps(["applications:" + LANCEURS[a] for a in apps if a in LANCEURS])
+        script = f"""for (const p of panels()) for (const w of p.widgets("org.kde.plasma.icontasks")) {{
+            w.currentConfigGroup = ["General"]; w.writeConfig("launchers", {lanceurs}); w.reloadConfig(); }}"""
+        subprocess.run(["busctl", "--user", "call", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
+                        "evaluateScript", "s", script], check=True, timeout=20, capture_output=True)
+        os.makedirs(os.path.dirname(TEMOIN), exist_ok=True)
+        with open(TEMOIN, "w", encoding="utf8") as f:
+            f.write("1\n")
+
+    @pyqtSlot()
+    def terminer(self):
+        # une autre langue ne s'applique au bureau qu'à l'ouverture de session
+        if self._relancer:
+            QProcess.startDetached("busctl", ["--user", "call", "org.kde.Shutdown", "/Shutdown", "org.kde.Shutdown", "logout"])
+        QGuiApplication.quit()
+
+
+def main():
+    if "--demarrage" in sys.argv and os.path.exists(TEMOIN):
+        return 0
+    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    app = QGuiApplication(sys.argv)
+    app.setApplicationName("air-configuration")
+    app.setApplicationDisplayName("AIR OS")
+    app.setDesktopFileName("air-configuration")
+    app.setWindowIcon(QIcon.fromTheme("air-os"))
+    outils = Outils()
+    moteur = QQmlApplicationEngine()
+    moteur.rootContext().setContextProperty("outils", outils)
+    moteur.load(QUrl.fromLocalFile(DOSSIER + "/Configuration.qml"))
+    if not moteur.rootObjects():
+        return 1
+    for a in sys.argv[1:]:
+        if a.startswith("--automatique="):
+            outils.auto.emit(a.split("=", 1)[1])
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

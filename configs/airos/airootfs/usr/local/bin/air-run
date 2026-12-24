@@ -34,21 +34,22 @@ proton_dossier() {
 }
 
 # Telechargement direct et verifie : l'outil umu passe par une API GitHub limitee en nombre de requetes
+# (chaque etape est controlee : "set -e" ne s'applique pas dans une condition)
 installer_proton() (
-    set -e
-    tmp="$HOME/.cache/air-os-proton"; rm -rf "$tmp"; mkdir -p "$tmp" "$OUTILS"; cd "$tmp"
+    tmp="$HOME/.cache/air-os-proton"; rm -rf "$tmp"; mkdir -p "$tmp" "$OUTILS" && cd "$tmp" || exit 1
     trap 'rm -rf "$tmp"' EXIT
-    adresse="$(curl -fsSIL --retry 3 -m 60 -o /dev/null -w '%{url_effective}' "$PROTON_SITE/latest")"
+    adresse="$(curl -fsSIL --retry 3 -m 60 -o /dev/null -w '%{url_effective}' "$PROTON_SITE/latest")" || exit 1
     version="${adresse##*/}"
-    [[ $version == UMU-Proton-* ]]
+    [[ $version == UMU-Proton-* ]] || exit 1
     for nom in "$version-x86_64" "$version"; do
         curl -fsSL --retry 3 -m 60 -o "$nom.sha512sum" "$PROTON_SITE/download/$version/$nom.sha512sum" && break
     done
-    curl -fsSL --retry 3 -o "$nom.tar.gz" "$PROTON_SITE/download/$version/$nom.tar.gz"
-    grep -F "$nom.tar.gz" "$nom.sha512sum" | sha512sum --check --status
-    mkdir contenu; tar -xzf "$nom.tar.gz" -C contenu; rm "$nom.tar.gz"
+    curl -fsSL --retry 3 -o "$nom.tar.gz" "$PROTON_SITE/download/$version/$nom.tar.gz" || exit 1
+    grep -F "$nom.tar.gz" "$nom.sha512sum" | sha512sum --check --status || exit 1
+    mkdir contenu && tar -xzf "$nom.tar.gz" -C contenu || exit 1
+    rm "$nom.tar.gz"
     trouve="$(printf '%s\n' contenu/*/proton)"
-    [[ -f $trouve ]]
+    [[ -f $trouve ]] || exit 1
     rm -rf "${OUTILS:?}/$(basename "$(dirname "$trouve")")"
     mv "$(dirname "$trouve")" "$OUTILS/"
 )

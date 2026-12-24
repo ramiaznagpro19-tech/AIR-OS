@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Paramètres
+GenericName=Paramètres AIR OS
+Keywords=réglages;settings;configuration;
+Exec=/usr/local/bin/air-parametres
+Icon=systemsettings
+Categories=Settings;System;
+StartupWMClass=air-parametres
+StartupNotify=true

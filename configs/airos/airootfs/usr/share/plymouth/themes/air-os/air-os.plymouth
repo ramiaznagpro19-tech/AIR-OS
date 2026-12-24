@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=AIR OS
+Description=Demarrage AIR OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/air-os
+ScriptFile=/usr/share/plymouth/themes/air-os/air-os.script

@@ -1,0 +1,5 @@
+[General]
+Name=AIR OS
+Variant=Base Arch Linux
+Website=https://github.com/ramiaznagpro19-tech/AIR-OS
+LogoPath=/usr/share/air-os/logo.svg

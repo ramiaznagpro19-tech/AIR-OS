@@ -1,0 +1,20 @@
+Window.SetBackgroundTopColor(0.0, 0.02, 0.24);
+Window.SetBackgroundBottomColor(0.0, 0.26, 0.85);
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(cx - logo.image.GetWidth() / 2, cy - logo.image.GetHeight(), 1);
+rail.image = Image("rail.png");
+rail.sprite = Sprite(rail.image);
+rail.sprite.SetPosition(cx - rail.image.GetWidth() / 2, cy + 60, 1);
+barre.image = Image("barre.png");
+barre.sprite = Sprite();
+barre.sprite.SetPosition(cx - barre.image.GetWidth() / 2, cy + 60, 2);
+fun progression(duree, p) {
+    if (p > 1) p = 1;
+    l = Math.Int(barre.image.GetWidth() * p);
+    if (l < 4) l = 4;
+    barre.sprite.SetImage(barre.image.Scale(l, 4));
+}
+Plymouth.SetBootProgressFunction(progression);

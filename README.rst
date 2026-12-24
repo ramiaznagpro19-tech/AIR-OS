@@ -1,3 +1,23 @@
+======
+AIR OS
+======
+
+.. image:: configs/airos/airootfs/usr/share/air-os/logo.svg
+   :width: 240
+   :alt: AIR OS
+
+**AIR OS 1** : bureau de style Fluent, application Paramètres, programmes Windows (Proton) et Linux
+(AppImage, ``.run``, binaires). Base : Arch Linux.
+
+* ISO : page *Releases* du dépôt.
+* Profil de l'ISO : `configs/airos/ <configs/airos/>`_
+* Construire soi-même, sur Arch Linux : ``sudo scripts/construire-air-os.sh``
+* Essai automatique dans une machine virtuelle : `scripts/essai/ <scripts/essai/>`_ ; captures sur la branche ``essais``.
+
+Thèmes et icônes : Fluent-kde et Fluent-icon-theme de Vince Liuice (GPL-3.0).
+
+Le reste de ce document est celui d'archiso, l'outil d'origine qui fabrique l'image.
+
 =======
 archiso
 =======

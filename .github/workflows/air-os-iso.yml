@@ -1,0 +1,79 @@
+name: AIR OS - ISO
+
+on:
+  push:
+    branches: [ air-os-1.0, master ]
+    paths-ignore: [ '**.md', '**.rst' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: air-os-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Place disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift
+          df -h /
+
+      - name: Construction de l'ISO (dans Arch Linux)
+        run: |
+          set -o pipefail
+          mkdir -p resultats sortie
+          docker run --rm --privileged -v "$PWD:/air" -w /air archlinux:latest bash -c '
+            set -e
+            sed -i "s/^NoExtract/#NoExtract/" /etc/pacman.conf
+            pacman -Syu --noconfirm --needed arch-install-scripts dosfstools e2fsprogs erofs-utils grub libarchive libisoburn mtools squashfs-tools git openssl gtk-update-icon-cache base-devel
+            git config --global --add safe.directory "*"
+            scripts/construire-air-os.sh /air/sortie
+          ' 2>&1 | tee resultats/construction.txt | grep -vE 'installing|downloading|^\(' 
+
+      - name: Outils d'essai
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq qemu-system-x86 ovmf socat imagemagick gcc-mingw-w64-x86-64
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Essai reel, demarrage UEFI et BIOS
+        id: essai
+        run: sudo bash scripts/essai/lancer.sh sortie/AIR-OS-1-x86_64.iso resultats
+
+      - name: Captures et journaux sur la branche "essais"
+        if: always()
+        run: |
+          sudo chown -R "$USER" resultats
+          tail -n 250 resultats/construction.txt > resultats/c && mv resultats/c resultats/construction.txt
+          ls -l sortie > resultats/taille.txt 2>&1 || true
+          cd resultats; echo "${{ github.sha }} ${{ job.status }}" > commit.txt
+          git init -q -b essais; git add -A
+          git -c user.name='AIR OS' -c user.email='actions@users.noreply.github.com' commit -qm "Essai de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" essais
+
+      - name: Publication de l'ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd sortie
+          taille=$(stat -c %s AIR-OS-1-x86_64.iso)
+          if (( taille >= 2147483648 )); then
+            echo "::error::ISO de $taille octets : GitHub refuse les fichiers de 2 Gio ou plus."; exit 1
+          fi
+          cat > notes.md <<'N'
+          ISO démarrable pour PC (UEFI et BIOS), 64 bits. Démarrée et testée automatiquement avant publication.
+
+          **Installer sur une clé USB** : Rufus ou balenaEtcher, puis démarrer le PC dessus. Désactiver Secure Boot.
+          **Mode live** : rien n'est écrit sur le disque, et rien n'est gardé après l'arrêt.
+          8 Go de mémoire conseillés pour les .exe. Base : Arch Linux.
+          N
+          sed -i 's/^          //' notes.md
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --target "$GITHUB_SHA" --prerelease --title "AIR OS 1" --notes-file notes.md
+          gh release upload v1.0 AIR-OS-1-x86_64.iso AIR-OS-1-x86_64.iso.sha256 --clobber

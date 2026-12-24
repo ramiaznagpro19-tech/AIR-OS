@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = lsb-release
+
+[Action]
+Description = Identite AIR OS...
+When = PostTransaction
+Exec = /usr/local/bin/air-os-marque

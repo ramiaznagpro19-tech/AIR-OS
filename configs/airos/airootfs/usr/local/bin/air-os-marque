@@ -1,0 +1,20 @@
+#!/bin/sh
+# Ecrit l'identite du systeme. ID_LIKE=arch garde la compatibilite des outils Arch.
+cat > /usr/lib/os-release <<'F'
+NAME="AIR OS"
+PRETTY_NAME="AIR OS 1"
+ID=airos
+ID_LIKE=arch
+VERSION="1"
+VERSION_ID=1
+BUILD_ID=rolling
+ANSI_COLOR="38;2;0;120;212"
+HOME_URL="https://github.com/ramiaznagpro19-tech/AIR-OS"
+SUPPORT_URL="https://github.com/ramiaznagpro19-tech/AIR-OS"
+LOGO=air-os
+F
+[ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
+printf 'AIR OS 1 \\r (\\l)\n\n' > /etc/issue
+if [ -f /etc/lsb-release ]; then
+    printf 'DISTRIB_ID="AIR OS"\nDISTRIB_RELEASE="1"\nDISTRIB_DESCRIPTION="AIR OS 1"\n' > /etc/lsb-release
+fi

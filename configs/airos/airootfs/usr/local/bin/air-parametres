@@ -1,0 +1,203 @@
+#!/usr/bin/python3
+"""Paramètres AIR OS : interface Fluent, réglages rapides et accès aux modules système."""
+import glob
+import os
+import shutil
+import socket
+import subprocess
+import sys
+
+from PyQt6.QtCore import QObject, QProcess, QTimer, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
+from PyQt6.QtGui import QGuiApplication, QIcon
+from PyQt6.QtQml import QQmlApplicationEngine
+
+DOSSIER = os.environ.get("AIR_PARAMETRES", "/usr/share/air-os/parametres")
+MODULES = "/usr/lib/qt6/plugins/plasma/kcms"
+FONDS = os.environ.get("AIR_FONDS", "/usr/share/wallpapers")
+
+
+def sortie(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def lire(chemin, cle):
+    try:
+        with open(chemin, encoding="utf8") as f:
+            for ligne in f:
+                if ligne.startswith(cle):
+                    return ligne.split("=" if "=" in ligne else ":", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    return ""
+
+
+class Systeme(QObject):
+    change = pyqtSignal()
+    erreur = pyqtSignal(str)
+
+    def __init__(self):
+        super().__init__()
+        self._modules = {os.path.basename(p)[:-3] for p in glob.glob(MODULES + "/**/*.so", recursive=True)}
+        self._sombre = "sombre" in self._config("kdeglobals", "KDE", "LookAndFeelPackage")
+        self._tactile = bool(self._config("kwinrc", "Wayland", "InputMethod"))
+        self._proton = False
+        self._taches = {}
+        self._minuteur = QTimer(self, interval=4000, timeout=self._actualiser)
+        self._minuteur.start()
+        self._actualiser()
+
+    @staticmethod
+    def _config(fichier, groupe, cle):
+        return sortie("kreadconfig6", "--file", fichier, "--group", groupe, "--key", cle)
+
+    def _actualiser(self):
+        maison = os.path.expanduser("~/.local/share")
+        proton = bool(glob.glob(maison + "/Steam/compatibilitytools.d/*/proton") or glob.glob(maison + "/umu/compatibilitytools/*/proton"))
+        if proton != self._proton:
+            self._proton = proton
+            self.change.emit()
+
+    def _lancer(self, nom, cmd, fini=None):
+        """Lance une commande ; signale l'échec au lieu de se taire."""
+        if nom in self._taches:
+            return
+        p = QProcess(self)
+        p.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        journal = []
+        p.readyReadStandardOutput.connect(lambda: journal.append(bytes(p.readAllStandardOutput()).decode("utf8", "replace")))
+
+        def termine(code=1, *_):
+            if self._taches.pop(nom, None) is None:
+                return
+            if code:
+                self.erreur.emit("L'opération a échoué. " + "".join(journal).strip()[-160:])
+            if fini:
+                fini(code == 0)
+            self._actualiser()
+            self.change.emit()
+
+        p.finished.connect(termine)
+        p.errorOccurred.connect(lambda _e: termine(1))
+        self._taches[nom] = p
+        self.change.emit()
+        p.start(cmd[0], cmd[1:])
+
+    # --- informations
+    @pyqtProperty(str, constant=True)
+    def appareil(self):
+        return socket.gethostname()
+
+    @pyqtProperty(str, constant=True)
+    def version(self):
+        return lire("/etc/os-release", "PRETTY_NAME") or "AIR OS 1"
+
+    @pyqtProperty("QVariantList", constant=True)
+    def details(self):
+        memoire = lire("/proc/meminfo", "MemTotal").split()
+        disque = shutil.disk_usage("/")
+        return [
+            {"nom": "Nom de l'appareil", "valeur": self.appareil},
+            {"nom": "Processeur", "valeur": lire("/proc/cpuinfo", "model name") or os.uname().machine},
+            {"nom": "Mémoire", "valeur": f"{int(memoire[0]) / 1048576:.1f} Go".replace(".", ",") if memoire else "—"},
+            {"nom": "Stockage libre", "valeur": f"{disque.free / 1e9:.1f} Go sur {disque.total / 1e9:.1f} Go".replace(".", ",")},
+            {"nom": "Système", "valeur": f"{self.version} (base Arch Linux)"},
+            {"nom": "Noyau", "valeur": "Linux " + os.uname().release},
+        ]
+
+    @pyqtProperty("QVariantList", constant=True)
+    def fonds(self):
+        liste = []
+        for d in ("AIR-OS", "AIR-OS-Fluent"):
+            image = glob.glob(f"{FONDS}/{d}/contents/images/*")
+            if image:
+                liste.append({"chemin": f"{FONDS}/{d}", "image": QUrl.fromLocalFile(image[0]).toString()})
+        return liste
+
+    @pyqtProperty(bool, notify=change)
+    def sombre(self):
+        return self._sombre
+
+    @pyqtProperty(bool, notify=change)
+    def tactile(self):
+        return self._tactile
+
+    @pyqtProperty(bool, notify=change)
+    def proton(self):
+        return self._proton
+
+    @pyqtProperty("QVariantList", notify=change)
+    def enCours(self):
+        return list(self._taches)
+
+    # --- actions
+    @pyqtSlot(str, result=bool)
+    def existe(self, module):
+        return module.startswith("app:") and shutil.which(module[4:]) is not None or module in self._modules
+
+    @pyqtSlot(str)
+    def ouvrir(self, module):
+        if module.startswith("app:"):
+            ok = QProcess.startDetached(module[4:], [])
+        else:
+            ok = QProcess.startDetached("kcmshell6", [module])
+        if not (ok[0] if isinstance(ok, tuple) else ok):
+            self.erreur.emit("Impossible d'ouvrir ce réglage.")
+
+    @pyqtSlot(bool)
+    def choisirTheme(self, sombre):
+        def fini(ok):
+            if ok:
+                self._sombre = sombre
+        self._lancer("theme", ["plasma-apply-lookandfeel", "--apply", "org.airos." + ("sombre" if sombre else "clair")], fini)
+
+    @pyqtSlot(str)
+    def choisirFond(self, chemin):
+        self._lancer("fond", ["plasma-apply-wallpaperimage", chemin])
+
+    @pyqtSlot(bool)
+    def modeTactile(self, actif):
+        """Clavier à l'écran + interface agrandie pour le doigt."""
+        clavier = "/usr/share/applications/org.kde.plasma.keyboard.desktop" if actif else ""
+        script = (
+            'kwriteconfig6 --notify --file kwinrc --group Wayland --key InputMethod "$1" && '
+            'kwriteconfig6 --notify --file kwinrc --group Input --key TabletMode "$2" && '
+            "busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure"
+        )
+
+        def fini(ok):
+            if ok:
+                self._tactile = actif
+        self._lancer("tactile", ["sh", "-c", script, "sh", clavier, "on" if actif else "auto"], fini)
+
+    @pyqtSlot()
+    def installerProton(self):
+        self._lancer("proton", ["air-run", "--preparer"])
+
+    @pyqtSlot(QUrl)
+    def lancerProgramme(self, fichier):
+        QProcess.startDetached("air-run", [fichier.toLocalFile()])
+
+
+def main():
+    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    app = QGuiApplication(sys.argv)
+    app.setApplicationName("air-parametres")
+    app.setApplicationDisplayName("Paramètres")
+    app.setDesktopFileName("air-parametres")
+    app.setWindowIcon(QIcon.fromTheme("systemsettings"))
+    systeme = Systeme()
+    moteur = QQmlApplicationEngine()
+    moteur.rootContext().setContextProperty("systeme", systeme)
+    page = next((a[7:] for a in sys.argv[1:] if a.startswith("--page=")), "accueil")
+    moteur.rootContext().setContextProperty("pageInitiale", page)
+    moteur.load(QUrl.fromLocalFile(DOSSIER + "/Parametres.qml"))
+    if not moteur.rootObjects():
+        return 1
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

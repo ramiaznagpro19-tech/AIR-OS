@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Programme Linux
+Exec=/usr/local/bin/air-run %f
+Icon=air-os
+NoDisplay=true
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;application/x-makeself;application/x-executable;application/x-pie-executable;

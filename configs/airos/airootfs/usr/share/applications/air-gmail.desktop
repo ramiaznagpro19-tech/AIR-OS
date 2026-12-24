@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Gmail
+Exec=firefox --new-window https://mail.google.com
+Icon=air-gmail
+Categories=Network;

@@ -1,0 +1,5 @@
+[KDE]
+LookAndFeelPackage=org.airos.clair
+DefaultLightLookAndFeel=org.airos.clair
+DefaultDarkLookAndFeel=org.airos.sombre
+SingleClick=false

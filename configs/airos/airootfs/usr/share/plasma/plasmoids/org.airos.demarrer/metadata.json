@@ -1,0 +1,6 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "org.airos.demarrer", "Name": "Démarrer AIR OS", "Description": "Menu Démarrer AIR OS", "Icon": "air-os", "Category": "Application Launchers", "License": "GPL-2.0-or-later", "Authors": [{ "Name": "Rami" }] },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

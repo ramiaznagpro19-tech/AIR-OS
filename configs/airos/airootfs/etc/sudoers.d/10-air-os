@@ -1,0 +1,2 @@
+# session live sans mot de passe
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL

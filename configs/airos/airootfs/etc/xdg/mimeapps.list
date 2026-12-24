@@ -1,0 +1,14 @@
+[Default Applications]
+application/x-ms-dos-executable=air-run-windows.desktop
+application/x-dosexec=air-run-windows.desktop
+application/x-msdownload=air-run-windows.desktop
+application/vnd.microsoft.portable-executable=air-run-windows.desktop
+application/x-msi=air-run-windows.desktop
+application/vnd.appimage=air-run-linux.desktop
+application/x-iso9660-appimage=air-run-linux.desktop
+application/x-makeself=air-run-linux.desktop
+application/x-executable=air-run-linux.desktop
+application/x-pie-executable=air-run-linux.desktop
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop

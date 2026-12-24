@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": { "Id": "org.airos.clair", "Name": "AIR OS clair", "Description": "Fluent, style AIR OS", "License": "GPL-3.0", "Authors": [{ "Name": "Rami" }] },
+    "X-Plasma-APIVersion": "2"
+}

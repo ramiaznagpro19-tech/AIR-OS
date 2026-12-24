@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+Exec=firefox --new-window https://discord.com/app
+Icon=air-discord
+Categories=Network;

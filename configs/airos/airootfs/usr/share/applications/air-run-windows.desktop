@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Programme Windows (Proton)
+Exec=/usr/local/bin/air-run %f
+Icon=air-os
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-dosexec;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;

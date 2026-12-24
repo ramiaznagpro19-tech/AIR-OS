@@ -1,0 +1,4 @@
+// Session live : le compte "air" n'a pas de mot de passe, polkit ne doit pas en demander.
+polkit.addRule(function (action, subject) {
+    if (subject.isInGroup("wheel") && subject.active && subject.local) return polkit.Result.YES;
+});

@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# AIR OS - ouvre un programme Windows (.exe, .msi) ou Linux (.AppImage, .run, binaire ELF)
+#   air-run [--oui] [--moteur proton|wine] fichier [arguments]
+#   air-run --type fichier      affiche le type reconnu
+#   air-run --preparer          installe Proton (telechargement)
+set -u
+
+export WINEPREFIX="${AIR_PREFIXE:-$HOME/.local/share/air-os/windows}"
+export GAMEID="${GAMEID:-umu-default}"
+oui=0 moteur=auto
+
+message() { if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && command -v kdialog >/dev/null; then kdialog --title "AIR OS" "$1" "$2"; else echo "$2" >&2; [[ $1 != --warningcontinuecancel ]]; fi; }
+notifier() { command -v notify-send >/dev/null && notify-send -a "AIR OS" -i air-os "AIR OS" "$1" 2>/dev/null; echo "$1" >&2; }
+
+type_fichier() {
+    local tete; tete="$(head -c 11 -- "$1" | od -An -v -tx1 | tr -d ' \n')"
+    case "$tete" in
+        4d5a*) echo windows ;;
+        d0cf11e0a1b11ae1*) [[ "${1,,}" == *.msi ]] && echo msi || echo inconnu ;;
+        7f454c46????????4149*) echo appimage ;;
+        7f454c46*) echo elf ;;
+        2321*) echo script ;;
+        *) echo inconnu ;;
+    esac
+}
+
+proton_present() { compgen -G "$HOME/.local/share/Steam/compatibilitytools.d/*/proton" >/dev/null || compgen -G "$HOME/.local/share/umu/compatibilitytools/*/proton" >/dev/null; }
+en_ligne() { curl -fsI -m 6 https://github.com >/dev/null 2>&1; }
+
+windows() {
+    mkdir -p "$WINEPREFIX"
+    if [[ $moteur == auto ]]; then
+        if proton_present; then moteur=proton
+        elif en_ligne; then moteur=proton; notifier "Premier lancement : téléchargement de Proton, cela peut prendre quelques minutes."
+        else moteur=wine; notifier "Pas d'Internet : ouverture avec Wine."
+        fi
+    fi
+    # Proton et Wine n'utilisent pas le meme environnement : un dossier chacun
+    export WINEPREFIX="$WINEPREFIX/$moteur"; mkdir -p "$WINEPREFIX"
+    if [[ $moteur == proton ]]; then exec umu-run "$@"; else export WINEDEBUG="${WINEDEBUG:--all}"; exec wine "$@"; fi
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --oui) oui=1; shift ;;
+        --moteur) moteur="$2"; shift 2 ;;
+        --type) type_fichier "$2"; exit ;;
+        --preparer) moteur=proton; windows wineboot -u ;;
+        --) shift; break ;;
+        *) break ;;
+    esac
+done
+[[ $# -gt 0 ]] || { echo "usage : air-run fichier [arguments]" >&2; exit 2; }
+
+fichier="$(realpath -- "$1")"; shift
+[[ -f "$fichier" ]] || { message --error "Fichier introuvable : $fichier"; exit 1; }
+t="$(type_fichier "$fichier")"
+
+# Un fichier jamais autorise (souvent telecharge) demande confirmation une seule fois
+if [[ $t != inconnu && $oui == 0 && ! -x "$fichier" ]]; then
+    message --warningcontinuecancel "Ouvrir le programme « $(basename -- "$fichier") » ?
+
+N'ouvrez que des programmes dont vous connaissez l'origine." || exit 0
+fi
+[[ $t == inconnu || -x "$fichier" ]] || chmod u+x -- "$fichier" 2>/dev/null
+
+cd -- "$(dirname -- "$fichier")" || exit 1
+case "$t" in
+    windows) windows "$fichier" "$@" ;;
+    msi) windows msiexec /i "$fichier" "$@" ;;
+    appimage)
+        [[ -x "$fichier" ]] || { message --error "Impossible de rendre ce fichier exécutable. Copiez-le dans Téléchargements puis réessayez."; exit 1; }
+        [[ -e /dev/fuse ]] || export APPIMAGE_EXTRACT_AND_RUN=1
+        exec "$fichier" "$@" ;;
+    elf) exec "$fichier" "$@" ;;
+    script)
+        if [[ -t 0 || -z "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]]; then exec "$fichier" "$@"; else exec konsole --hold -e "$fichier" "$@"; fi ;;
+    *) message --error "Ce fichier n'est pas un programme Windows ou Linux reconnu."; exit 1 ;;
+esac

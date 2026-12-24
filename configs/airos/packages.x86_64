@@ -75,6 +75,7 @@ python-pyqt6
 inter-font
 noto-fonts
 noto-fonts-emoji
+wqy-microhei
 # --- applications ---
 dolphin
 konsole

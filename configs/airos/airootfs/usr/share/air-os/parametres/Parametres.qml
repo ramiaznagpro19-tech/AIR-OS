@@ -6,7 +6,7 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: fen
     visible: true
-    width: 1080; height: 720
+    width: Math.min(1080, Screen.desktopAvailableWidth * .92); height: Math.min(720, Screen.desktopAvailableHeight * .86)
     minimumWidth: 340; minimumHeight: 420
     title: "Paramètres"
 

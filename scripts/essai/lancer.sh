@@ -53,7 +53,7 @@ sleep 60; echo "NOTE  mobile : memoire utilisee $(free -m | awk '/Mem/{print $3"
 touch /run/t/photo.m1-configuration; sleep 15
 pkill -u air -f air-configuration; sleep 40; touch /run/t/photo.m2-bureau; sleep 15; touch /run/t/fini
 V
-qemu-system-x86_64 -machine q35,accel=tcg,thread=multi -cpu max -smp 4 -m 3072 -display none -device virtio-vga,xres=720,yres=1280 \
+qemu-system-x86_64 -machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 3072 -display none -device virtio-vga,xres=720,yres=1280 \
     -device virtio-net,netdev=n -netdev user,id=n -cdrom "$iso" -boot d \
     -smbios "type=11,value=io.systemd.credential.binary:systemd.extra-unit.essai.service=$unite,value=io.systemd.credential.binary:systemd.unit-dropin.multi-user.target=$ajout" \
     -virtfs "local,path=$T,mount_tag=essai,security_model=none" -monitor "unix:$T/mon,server,nowait" & vm=$!
@@ -61,7 +61,7 @@ fin=$((SECONDS + 1500))
 while (( SECONDS < fin )) && kill -0 $vm 2>/dev/null && [[ ! -e $T/fini ]]; do
     for f in "$T"/photo.*; do [[ -e $f ]] || continue; photo "$R/${f##*/photo.}.png" || true; rm -f "$f"; done; sleep 2
 done
-[[ -e $T/fini ]] || { photo "$R/m-bloque.png" || true; echo "NOTE  mobile : bureau non atteint en 25 minutes" >> "$T/resultats.txt"; }
+[[ -e $T/fini ]] || { photo "$R/m-bloque.png" || true; echo "NOTE  mobile : essai non termine apres $((SECONDS - fin + 1500)) s" >> "$T/resultats.txt"; }
 kill $vm 2>/dev/null || true; wait $vm 2>/dev/null || true
 cat "$T/resultats.txt" >> "$R/resultats.txt"
 cat "$R/resultats.txt"

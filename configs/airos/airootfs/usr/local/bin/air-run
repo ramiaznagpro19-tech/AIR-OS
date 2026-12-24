@@ -24,15 +24,46 @@ type_fichier() {
     esac
 }
 
-proton_present() { compgen -G "$HOME/.local/share/Steam/compatibilitytools.d/*/proton" >/dev/null || compgen -G "$HOME/.local/share/umu/compatibilitytools/*/proton" >/dev/null; }
-en_ligne() { curl -fsI -m 6 https://github.com >/dev/null 2>&1; }
+OUTILS="$HOME/.local/share/Steam/compatibilitytools.d"
+PROTON_SITE=https://github.com/Open-Wine-Components/umu-proton/releases
+
+# Dossier de la version de Proton la plus recente deja installee
+proton_dossier() {
+    local d; d="$(printf '%s\n' "$OUTILS"/*Proton*/proton | sort -V | tail -n 1)"
+    [[ -f $d ]] && dirname -- "$d"
+}
+
+# Telechargement direct et verifie : l'outil umu passe par une API GitHub limitee en nombre de requetes
+installer_proton() (
+    set -e
+    tmp="$HOME/.cache/air-os-proton"; rm -rf "$tmp"; mkdir -p "$tmp" "$OUTILS"; cd "$tmp"
+    trap 'rm -rf "$tmp"' EXIT
+    adresse="$(curl -fsSIL --retry 3 -m 60 -o /dev/null -w '%{url_effective}' "$PROTON_SITE/latest")"
+    version="${adresse##*/}"
+    [[ $version == UMU-Proton-* ]]
+    for nom in "$version-x86_64" "$version"; do
+        curl -fsSL --retry 3 -m 60 -o "$nom.sha512sum" "$PROTON_SITE/download/$version/$nom.sha512sum" && break
+    done
+    curl -fsSL --retry 3 -o "$nom.tar.gz" "$PROTON_SITE/download/$version/$nom.tar.gz"
+    grep -F "$nom.tar.gz" "$nom.sha512sum" | sha512sum --check --status
+    mkdir contenu; tar -xzf "$nom.tar.gz" -C contenu; rm "$nom.tar.gz"
+    trouve="$(printf '%s\n' contenu/*/proton)"
+    [[ -f $trouve ]]
+    rm -rf "${OUTILS:?}/$(basename "$(dirname "$trouve")")"
+    mv "$(dirname "$trouve")" "$OUTILS/"
+)
 
 windows() {
     mkdir -p "$WINEPREFIX"
-    if ! proton_present; then
-        en_ligne || { message --error "Proton n'est pas encore installé. Connectez-vous à Internet puis réessayez : il se télécharge une seule fois."; exit 1; }
+    if ! proton_dossier >/dev/null; then
         notifier "Premier lancement : téléchargement de Proton, cela peut prendre quelques minutes."
+        if ! installer_proton; then
+            message --error "Proton n'a pas pu être téléchargé. Vérifiez votre connexion Internet et l'espace libre, puis réessayez."
+            exit 1
+        fi
+        notifier "Proton est installé."
     fi
+    PROTONPATH="$(proton_dossier)"; export PROTONPATH
     exec umu-run "$@"
 }
 

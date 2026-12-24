@@ -13,7 +13,7 @@ cp "$ici/dans-la-vm.sh" "$T/"
 # Le test est injecte par QEMU : l'ISO testee est exactement celle qui est publiee
 unite="$(printf '[Unit]\nDescription=Essai AIR OS\n[Service]\nStandardOutput=journal\nExecStartPre=/usr/bin/mkdir -p /run/t\nExecStartPre=/usr/bin/mount -t 9p -o trans=virtio,version=9p2000.L essai /run/t\nExecStart=/bin/bash /run/t/dans-la-vm.sh\n' | base64 -w0)"
 ajout="$(printf '[Unit]\nWants=essai.service\n' | base64 -w0)"
-commun=(-machine q35,accel=kvm:tcg -cpu max -smp 4 -m 6144 -display none -device virtio-vga,xres=1366,yres=768
+commun=(-machine q35,accel=kvm:tcg -cpu max -smp 4 -m 6144 -display none -device virtio-vga,xres=1280,yres=720
     -device virtio-net,netdev=n -netdev user,id=n -device intel-hda -device hda-duplex -device virtio-rng-pci
     -cdrom "$iso" -boot d)
 fw="$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1 || true)"
@@ -40,7 +40,7 @@ for f in resultats.txt journal.txt journal-bureau.txt proton.log; do [[ -s $T/$f
 
 echo "== BIOS"
 qemu-system-x86_64 "${commun[@]}" -monitor "unix:$T/mon,server,nowait" & vm=$!
-sleep 4; photo "$R/9-menu-bios.png" || true
+sleep 5; photo "$R/9-menu-bios.png" || true
 sleep 100; photo "$R/9-bureau-bios.png" || true
 kill $vm 2>/dev/null || true; wait $vm 2>/dev/null || true
 # Comme dans AIR Box sur telephone : processeur entierement emule, 3 Go, ecran portrait. Informatif.

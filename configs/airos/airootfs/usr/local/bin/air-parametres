@@ -152,6 +152,7 @@ class Systeme(QObject):
         def fini(ok):
             if ok:
                 self._sombre = sombre
+                QProcess.startDetached("busctl", ["--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure"])
         self._lancer("theme", ["plasma-apply-lookandfeel", "--apply", "org.airos." + ("sombre" if sombre else "clair")], fini)
 
     @pyqtSlot(str)

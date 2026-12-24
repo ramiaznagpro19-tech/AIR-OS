@@ -23,7 +23,9 @@ PlasmoidItem {
     Plasmoid.icon: "air-os"
     preferredRepresentation: compactRepresentation
     hideOnWindowDeactivate: true
-    onExpandedChanged: if (expanded) recherche = ""
+    property string appareil: ""
+    onExpandedChanged: { if (menu.expanded) { recherche = ""; lireAppareil() } }
+    function lireAppareil() { const u = utilisateur.createObject(menu); appareil = u.host; u.destroy() }
 
     Kicker.RootModel {
         id: racine
@@ -51,7 +53,7 @@ PlasmoidItem {
         query: menu.recherche
     }
     Sessions.SessionManagement { id: session }
-    KCoreAddons.KUser { id: utilisateur }
+    Component { id: utilisateur; KCoreAddons.KUser { } }
 
     property var applis: null
     function rafraichir() { applis = racine.modelForRow(1) }
@@ -214,7 +216,7 @@ PlasmoidItem {
                     spacing: 4
                     Text {
                         Layout.fillWidth: true
-                        text: utilisateur.host
+                        text: menu.appareil
                         elide: Text.ElideRight
                         color: menu.texte; font.pixelSize: 14
                     }
@@ -243,5 +245,5 @@ PlasmoidItem {
         }
     }
 
-    Component.onCompleted: { Plasmoid.activationTogglesExpanded = true; rafraichir() }
+    Component.onCompleted: { Plasmoid.activationTogglesExpanded = true; rafraichir(); lireAppareil() }
 }

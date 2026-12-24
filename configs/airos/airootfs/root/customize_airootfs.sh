@@ -7,6 +7,13 @@ plymouth-set-default-theme air-os
 mkinitcpio -P
 fc-cache -f
 gtk-update-icon-cache -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+# memes icones que le modele HTML
+for a in firefox vlc steam; do sed -i "s/^Icon=.*/Icon=air-$a/" "/usr/share/applications/$a.desktop"; done
+# outils techniques caches du menu Demarrer (les Parametres AIR OS remplacent la configuration d'origine)
+for a in assistant designer linguist qdbusviewer qv4l2 qvidcap lstopo kvantummanager systemsettings org.kde.kmenuedit org.kde.kinfocenter org.kde.plasma.emojier bssh bvnc avahi-discover; do
+    f="/usr/share/applications/$a.desktop"
+    if [[ -f $f ]]; then sed -i '/^NoDisplay=/d; /^\[Desktop Entry\]/a NoDisplay=true' "$f"; else echo "absent : $a"; fi
+done
 update-desktop-database -q /usr/share/applications || true
 systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service
 echo "== paquets les plus lourds"

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # AIR OS - ouvre un programme Windows (.exe, .msi) ou Linux (.AppImage, .run, binaire ELF)
-#   air-run [--oui] [--moteur proton|wine] fichier [arguments]
+#   air-run [--oui] fichier [arguments]
 #   air-run --type fichier      affiche le type reconnu
 #   air-run --preparer          installe Proton (telechargement)
 set -u
 
-export WINEPREFIX="${AIR_PREFIXE:-$HOME/.local/share/air-os/windows}"
+export WINEPREFIX="${AIR_PREFIXE:-$HOME/.local/share/air-os/windows/proton}"
 export GAMEID="${GAMEID:-umu-default}"
-oui=0 moteur=auto
+oui=0
 
 message() { if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && command -v kdialog >/dev/null; then kdialog --title "AIR OS" "$1" "$2"; else echo "$2" >&2; [[ $1 != --warningcontinuecancel ]]; fi; }
 notifier() { command -v notify-send >/dev/null && notify-send -a "AIR OS" -i air-os "AIR OS" "$1" 2>/dev/null; echo "$1" >&2; }
@@ -29,23 +29,18 @@ en_ligne() { curl -fsI -m 6 https://github.com >/dev/null 2>&1; }
 
 windows() {
     mkdir -p "$WINEPREFIX"
-    if [[ $moteur == auto ]]; then
-        if proton_present; then moteur=proton
-        elif en_ligne; then moteur=proton; notifier "Premier lancement : téléchargement de Proton, cela peut prendre quelques minutes."
-        else moteur=wine; notifier "Pas d'Internet : ouverture avec Wine."
-        fi
+    if ! proton_present; then
+        en_ligne || { message --error "Proton n'est pas encore installé. Connectez-vous à Internet puis réessayez : il se télécharge une seule fois."; exit 1; }
+        notifier "Premier lancement : téléchargement de Proton, cela peut prendre quelques minutes."
     fi
-    # Proton et Wine n'utilisent pas le meme environnement : un dossier chacun
-    export WINEPREFIX="$WINEPREFIX/$moteur"; mkdir -p "$WINEPREFIX"
-    if [[ $moteur == proton ]]; then exec umu-run "$@"; else export WINEDEBUG="${WINEDEBUG:--all}"; exec wine "$@"; fi
+    exec umu-run "$@"
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --oui) oui=1; shift ;;
-        --moteur) moteur="$2"; shift 2 ;;
         --type) type_fichier "$2"; exit ;;
-        --preparer) moteur=proton; windows wineboot -u ;;
+        --preparer) windows wineboot -u ;;
         --) shift; break ;;
         *) break ;;
     esac

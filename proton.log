@@ -1,0 +1,46 @@
+Premier lancement : téléchargement de Proton, cela peut prendre quelques minutes.
+Proton est installé.
+INFO: umu-launcher version 1.4.4 (3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810])
+CRITICAL: steamrt4 validation failed
+CRITICAL: Could not find steamrt4_platform_* in '/home/air/.local/share/umu/steamrt4'
+INFO: Setting up Unified Launcher for Windows Games on Linux...
+INFO: Downloading steamrt4 (4.0.20261209.273066), please wait...
+INFO: SteamLinuxRuntime_4.tar.xz: SHA256 is OK
+INFO: Verifying integrity of steamrt4_platform_4.0.20261209.273066...
+INFO: steamrt4_platform_4.0.20261209.273066: mtree is OK
+INFO: Using steamrt4 (latest)
+INFO: Running 'UMU-Proton-11.0-2e-x86_64' using runtime 'steamrt4'
+INFO: Running 'steamrt4' using runtime 'host'
+ProtonFixes[4895] INFO: Running protonfixes on "UMU-Proton-11.0-2e", build at 2026-11-18 19:54:47+00:00.
+ProtonFixes[4895] INFO: Running checks
+ProtonFixes[4895] INFO: All checks successful
+ProtonFixes[4895] WARN: Game title not found in CSV
+ProtonFixes[4895] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: No store specified, using UMU database
+ProtonFixes[4895] INFO: Using early stage global defaults for UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: No store specified, using UMU database
+ProtonFixes[4895] INFO: No early stage global protonfix found for UNKNOWN (umu-default)
+Proton: Upgrading prefix from None to UMU-Proton-11.0-100 with UMU-Proton-11.0-2e (/home/air/.local/share/air-os/windows/proton/)
+Proton: Error while copying to "/home/air/.local/share/air-os/windows/proton/pfx/drive_c/windows/system32/amdxcffx64.dll": No such file or directory
+Proton: Error: unable to use parent for game drive, path 
+ProtonFixes[4895] INFO: Running protonfixes on "UMU-Proton-11.0-2e", build at 2026-11-18 19:54:47+00:00.
+ProtonFixes[4895] INFO: Running checks
+ProtonFixes[4895] INFO: All checks successful
+ProtonFixes[4895] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: No store specified, using UMU database
+ProtonFixes[4895] INFO: Using main stage global defaults for UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[4895] INFO: No store specified, using UMU database
+ProtonFixes[4895] INFO: No main stage global protonfix found for UNKNOWN (umu-default)
+Proton: /home/air/essai/bonjour.exe
+Proton: Executable a unix path, launching with /unix option.
+fsync: up and running.
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented

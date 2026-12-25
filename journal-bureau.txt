@@ -1,0 +1,56 @@
+déc. 25 18:52:16 air-os kwin_wayland_wrapper[750]: MESA: error: vdrm_device_connect failed
+déc. 25 18:52:16 air-os kwin_wayland_wrapper[750]: MESA: error: vdrm_device_connect failed
+déc. 25 18:52:23 air-os kwin_wayland_wrapper[1091]: Errors from xkbcomp are not fatal to the X server
+déc. 25 18:52:28 air-os kactivitymanagerd[1049]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+déc. 25 18:52:28 air-os polkit-kde-authentication-agent-1[1058]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1058/root")
+déc. 25 18:52:28 air-os org_kde_powerdevil[1059]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+déc. 25 18:52:28 air-os xembedsniproxy[1060]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+déc. 25 18:52:28 air-os gmenudbusmenuproxy[1056]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+déc. 25 18:52:28 air-os DiscoverNotifier[1176]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:28 air-os xdg-desktop-portal-kde[1292]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:28 air-os xembedsniproxy[1060]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+déc. 25 18:52:28 air-os ksplashqml[755]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:28 air-os gmenudbusmenuproxy[1056]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+déc. 25 18:52:28 air-os org_kde_powerdevil[1059]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:28 air-os kactivitymanagerd[1049]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+déc. 25 18:52:28 air-os polkit-kde-authentication-agent-1[1058]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1058/root")
+déc. 25 18:52:28 air-os kaccess[1057]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:29 air-os plasmashell[761]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:31 air-os kded6[753]: Failed enumerating MM objects: "org.freedesktop.DBus.Error.NameHasNoOwner" 
+déc. 25 18:52:31 air-os kded6[753]: PendingCall Error: "The name is not activatable"
+déc. 25 18:52:31 air-os kded6[753]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 18:52:31 air-os kded6[753]: PendingCall Error: "Could not activate remote peer 'org.bluez': unit failed"
+déc. 25 18:52:39 air-os systemd[699]: Started [systemd-run] sh -c "test \"\$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)\" = AirOsClair".
+déc. 25 18:53:58 air-os kwalletd6[1718]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+déc. 25 18:54:16 pc-de-rami kwin_wayland_wrapper[2047]: Errors from xkbcomp are not fatal to the X server
+déc. 25 18:54:16 pc-de-rami kwin_wayland_wrapper[2050]: Errors from xkbcomp are not fatal to the X server
+déc. 25 18:56:08 pc-de-rami plasma-apply-lookandfeel[2680]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 18:56:20 pc-de-rami systemd[699]: Started [systemd-run] sh -c "test \"\$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)\" = AirOsSombre".
+déc. 25 18:56:22 pc-de-rami plasma-apply-lookandfeel[2765]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 18:57:06 pc-de-rami kcmshell6[3080]: qrc:/kcm/kcm_clock/main.qml:14:5: QML Connections: Implicitly defined onFoo properties in Connections are deprecated. Use this syntax instead: function onFoo(<arguments>) { ... }
+déc. 25 18:58:41 pc-de-rami knighttimed[3630]: Unable to obtain the client: "org.freedesktop.DBus.Error.ServiceUnknown" "The name is not activatable"
+déc. 25 18:59:11 pc-de-rami kcmshell6[3797]: qrc:/kcm/kcm_printer_manager/main.qml:322:13: Unable to assign [undefined] to QQmlComponent*
+déc. 25 18:59:25 pc-de-rami kcmshell6[3881]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                              qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+déc. 25 18:59:25 pc-de-rami kcmshell6[3881]: qrc:/kcm/kcm_pulseaudio/main.qml:512:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                              qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+déc. 25 18:59:25 pc-de-rami kcmshell6[3881]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                              qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+déc. 25 18:59:25 pc-de-rami kcmshell6[3881]: qrc:/kcm/kcm_pulseaudio/main.qml:512:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                              qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+déc. 25 19:00:08 pc-de-rami kcmshell6[4120]: qrc:/kcm/kcm_touchpad/main.qml:610:17: Unable to assign [undefined] to bool
+déc. 25 19:00:08 pc-de-rami kcmshell6[4120]: qrc:/kcm/kcm_touchpad/main.qml:609:17: Unable to assign [undefined] to bool
+déc. 25 19:00:08 pc-de-rami kcmshell6[4120]: qrc:/kcm/kcm_touchpad/main.qml:632:17: Unable to assign [undefined] to bool
+déc. 25 19:00:08 pc-de-rami kcmshell6[4120]: qrc:/kcm/kcm_touchpad/main.qml:631:17: Unable to assign [undefined] to bool
+déc. 25 19:00:45 pc-de-rami kcmshell6[4335]: file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/config.qml:138: TypeError: Cannot read property 'Image' of null
+déc. 25 19:01:01 pc-de-rami systemd[699]: Started [systemd-run] plasma-apply-lookandfeel --apply org.airos.sombre.
+déc. 25 19:01:01 pc-de-rami plasma-apply-lookandfeel[4485]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:12 pc-de-rami systemd[699]: Started [systemd-run] sh -c "test \"\$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)\" = AirOsSombre".
+déc. 25 19:01:20 pc-de-rami systemd[699]: Started [systemd-run] plasma-apply-lookandfeel --apply org.airos.clair.
+déc. 25 19:01:20 pc-de-rami plasma-apply-lookandfeel[4652]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:52 pc-de-rami systemd[699]: Started [systemd-run] sh -c "air-run --oui /home/air/essai/essai.msi /qn > /tmp/msi.log 2>&1; find ~/.local/share/air-os/windows/proton -path '*EssaiAirOs/bonjour.exe' | grep -q . || { tail -c 300 /tmp/msi.log; exit 1; }".
+déc. 25 19:01:55 pc-de-rami pressure-vessel-wrap[5387]: Proton: Error while copying to "/home/air/.local/share/air-os/windows/proton/pfx/drive_c/windows/system32/amdxcffx64.dll": No such file or directory
+déc. 25 19:01:55 pc-de-rami pressure-vessel-wrap[5387]: Proton: Error: unable to use parent for game drive, path
+déc. 25 19:01:56 pc-de-rami pressure-vessel-wrap[5439]: MESA: error: vdrm_device_connect failed
+déc. 25 19:01:57 pc-de-rami pressure-vessel-wrap[5466]: MESA: error: vdrm_device_connect failed
+déc. 25 19:02:22 pc-de-rami air-run[5290]: ProcessLookupError: [Errno 3] No such process

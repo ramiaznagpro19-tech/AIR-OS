@@ -1,0 +1,99 @@
+déc. 25 19:04:45 pc-de-rami kernel: CPA detected W^X violation: 8000000000000123 -> 0000000000000123 range: 0xffffffffc0200000 - 0xffffffffc0200fff PFN 100800
+déc. 25 19:04:45 pc-de-rami kernel: full-width counters, Intel PMU driver.
+déc. 25 19:04:45 pc-de-rami kernel: virt/tdx: TDX not supported by the host platform
+déc. 25 19:04:47 pc-de-rami (udev-worker)[414]: cfg80211: Process '/usr/bin/set-wireless-regdom' failed with exit code 1.
+déc. 25 19:04:48 pc-de-rami dbus-broker-launch[600]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+déc. 25 19:04:48 pc-de-rami dbus-broker-launch[600]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+déc. 25 19:04:48 pc-de-rami kwin_wayland[602]: KWIN environment variables: QList("KWIN_USE_OVERLAYS=0")
+déc. 25 19:04:49 pc-de-rami kernel: kauditd_printk_skb: 206 callbacks suppressed
+déc. 25 19:04:49 pc-de-rami plasma-keyboard[651]: qtvirtualkeyboard currently is not supported at client-side, use QT_IM_MODULES=qtvirtualkeyboard at compositor-side.
+déc. 25 19:04:49 pc-de-rami wireplumber[641]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+déc. 25 19:04:49 pc-de-rami wireplumber[641]: spa.bluez5: BlueZ system service is not available
+déc. 25 19:04:49 pc-de-rami plasma-login-greeter[635]: QDBusConnection: name 'org.freedesktop.UPower' had owner '' but we thought it was ':1.28'
+déc. 25 19:04:50 pc-de-rami kwin_wayland[602]: Input method is trying to show itself but without a context. Aborting.
+déc. 25 19:04:50 pc-de-rami plasma-keyboard[651]: Hunspell dictionary is missing for "fr_FR". Search paths QList("/usr/share/qt6/qtvirtualkeyboard/hunspell", "/usr/share/hunspell", "/usr/share/myspell/dicts")
+déc. 25 19:05:38 pc-de-rami plasmalogin[545]: Authentication information: PLASMALOGIN::Auth::INFO_UNKNOWN "\n  \u001B[1;38;2;0;120;212mAIR OS 1 Bêta\u001B[0m\n"
+déc. 25 19:05:38 pc-de-rami dbus-broker-launch[817]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+déc. 25 19:05:38 pc-de-rami dbus-broker-launch[817]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+déc. 25 19:05:39 pc-de-rami wireplumber[875]: spa.bluez5: BlueZ system service is not available
+déc. 25 19:05:39 pc-de-rami org_kde_powerdevil[910]: [   910] Watching for DPMS state changes unimplemented
+déc. 25 19:05:39 pc-de-rami org_kde_powerdevil[910]: [   910][  0.136419] (ddca_get_display_refs         ) Called with include_invalid_displays=false
+déc. 25 19:05:39 pc-de-rami org_kde_powerdevil[910]: [   910][  0.136441] (ddca_get_display_refs         ) Returning DDCA_Display_Ref list:
+déc. 25 19:05:40 pc-de-rami plasmashell[837]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+déc. 25 19:05:40 pc-de-rami backlighthelper[1007]: no kernel backlight interface found
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami kded6[831]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:05:40 pc-de-rami org_kde_powerdevil[910]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+déc. 25 19:05:40 pc-de-rami org_kde_powerdevil[910]: org.kde.powerdevil.backlighthelper.brightness failed -1
+déc. 25 19:05:40 pc-de-rami kded6[831]: Unable to register service to systemBus: "com.redhat.NewPrinterNotification"
+déc. 25 19:05:40 pc-de-rami org_kde_powerdevil[910]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+déc. 25 19:05:40 pc-de-rami /usr/lib/xdg-desktop-portal[1053]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+déc. 25 19:05:40 pc-de-rami dbus-broker-launch[498]: Activation request for 'org.freedesktop.ModemManager1' failed: The systemd unit 'dbus-org.freedesktop.ModemManager1.service' could not be found.
+déc. 25 19:05:40 pc-de-rami kded6[831]: Failed enumerating MM objects: "org.freedesktop.DBus.Error.NameHasNoOwner" 
+                                          "Could not activate remote peer 'org.freedesktop.ModemManager1': activation request failed: unknown unit"
+déc. 25 19:05:40 pc-de-rami kded6[831]: PendingCall Error: "The name is not activatable"
+déc. 25 19:05:40 pc-de-rami kded6[831]: PendingCall Error: "Could not activate remote peer 'org.bluez': unit failed"
+déc. 25 19:05:40 pc-de-rami kactivitymanagerd[904]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+déc. 25 19:05:40 pc-de-rami polkit-kde-authentication-agent-1[908]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/908/root")
+déc. 25 19:05:40 pc-de-rami xembedsniproxy[916]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+déc. 25 19:05:40 pc-de-rami gmenudbusmenuproxy[905]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+déc. 25 19:05:40 pc-de-rami org_kde_powerdevil[910]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+déc. 25 19:05:40 pc-de-rami DiscoverNotifier[1059]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami xdg-desktop-portal-kde[1128]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami kded6[831]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami kactivitymanagerd[904]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+déc. 25 19:05:40 pc-de-rami polkit-kde-authentication-agent-1[908]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/908/root")
+déc. 25 19:05:40 pc-de-rami kaccess[906]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami org_kde_powerdevil[910]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami xembedsniproxy[916]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+déc. 25 19:05:40 pc-de-rami gmenudbusmenuproxy[905]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+déc. 25 19:05:40 pc-de-rami ksplashqml[833]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:40 pc-de-rami plasmashell[837]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+déc. 25 19:05:44 pc-de-rami kernel: kauditd_printk_skb: 15 callbacks suppressed
+déc. 25 19:06:28 pc-de-rami sudo[1196]:      air : a password is required ; PWD=/ ; USER=root ; COMMAND=/usr/bin/true

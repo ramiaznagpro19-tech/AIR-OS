@@ -1,0 +1,23 @@
+déc. 25 18:52:56 air-os systemd[699]: Started [systemd-run] air-configuration "--automatique={\"langue\":\"fr\",\"clavier\":\"fr\",\"nom\":\"PC de Rami\",\"pin\":\"\",\"fuseau\":\"Europe/Paris\",\"apps\":[],\"etape\":4}".
+déc. 25 18:54:08 air-os systemd[699]: Started [systemd-run] air-configuration "--automatique={\"langue\":\"fr\",\"clavier\":\"fr\",\"nom\":\"PC de Rami\",\"pin\":\"4821\",\"fuseau\":\"Europe/Brussels\",\"apps\":[\"Firefox\",\"VLC\",\"Discord\",\"Gmail\",\"Steam\",\"YouTube\"],\"etape\":6}".
+déc. 25 18:54:15 air-os systemd[699]: Started [systemd-run] air-configuration "--automatique={\"langue\":\"fr\",\"clavier\":\"fr\",\"nom\":\"PC de Rami\",\"pin\":\"4821\",\"fuseau\":\"Europe/Brussels\",\"apps\":[\"Firefox\",\"VLC\",\"Discord\",\"Gmail\",\"Steam\",\"YouTube\"]}".
+déc. 25 18:54:15 air-os audit[2008]: USER_START pid=2008 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 18:54:15 air-os pkexec[2008]: pam_unix(polkit-1:session): session opened for user root(uid=0) by air(uid=1000)
+déc. 25 18:54:15 air-os kernel: audit: type=1105 audit(1798221255.678:218): pid=2008 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 18:54:15 air-os pkexec[2008]: air: Executing command [USER=root] [TTY=unknown] [CWD=/home/air] [COMMAND=/usr/local/bin/air-configurer-systeme]
+déc. 25 18:56:43 pc-de-rami systemd[699]: Started [systemd-run] sh -c "echo \"{\\\"fuseau\\\":\\\"Europe/Paris\\\"}\" | pkexec /usr/local/bin/air-configurer-systeme && readlink /etc/localtime | grep -q Paris".
+déc. 25 18:56:43 pc-de-rami pkexec[2926]: pam_unix(polkit-1:session): session opened for user root(uid=0) by air(uid=1000)
+déc. 25 18:56:43 pc-de-rami audit[2926]: USER_START pid=2926 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 18:56:43 pc-de-rami pkexec[2926]: air: Executing command [USER=root] [TTY=unknown] [CWD=/home/air] [COMMAND=/usr/local/bin/air-configurer-systeme]
+déc. 25 19:02:22 pc-de-rami systemd[699]: Started [systemd-run] air-configuration "--automatique={\"langue\":\"fr\",\"clavier\":\"fr\",\"nom\":\"PC de Rami\",\"pin\":\"\",\"fuseau\":\"Europe/Paris\",\"apps\":[],\"etape\":7}".
+déc. 25 19:02:22 pc-de-rami pkexec[5550]: pam_unix(polkit-1:session): session opened for user root(uid=0) by air(uid=1000)
+déc. 25 19:02:22 pc-de-rami pkexec[5550]: air: Executing command [USER=root] [TTY=unknown] [CWD=/home/air] [COMMAND=/usr/local/bin/air-installer --disques]
+déc. 25 19:02:22 pc-de-rami audit[5550]: USER_START pid=5550 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 19:02:32 pc-de-rami systemd[699]: Started [systemd-run] air-configuration "--automatique={\"langue\":\"fr\",\"clavier\":\"fr\",\"nom\":\"PC de Rami\",\"pin\":\"4821\",\"fuseau\":\"Europe/Brussels\",\"apps\":[\"Firefox\",\"VLC\",\"Discord\",\"Gmail\",\"Steam\",\"YouTube\"],\"disque\":\"/dev/vda\"}".
+déc. 25 19:02:32 pc-de-rami pkexec[5602]: pam_unix(polkit-1:session): session opened for user root(uid=0) by air(uid=1000)
+déc. 25 19:02:32 pc-de-rami audit[5602]: USER_START pid=5602 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 19:02:32 pc-de-rami kernel: audit: type=1105 audit(1798221752.617:633): pid=5602 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 19:02:32 pc-de-rami pkexec[5602]: air: Executing command [USER=root] [TTY=unknown] [CWD=/home/air] [COMMAND=/usr/local/bin/air-configurer-systeme]
+déc. 25 19:02:33 pc-de-rami pkexec[5637]: pam_unix(polkit-1:session): session opened for user root(uid=0) by air(uid=1000)
+déc. 25 19:02:33 pc-de-rami audit[5637]: USER_START pid=5637 uid=1000 auid=1000 ses=2 msg='op=PAM:session_open grantors=pam_systemd_home,pam_limits,pam_unix,pam_permit acct="root" exe="/usr/bin/pkexec" hostname=? addr=? terminal=? res=success'
+déc. 25 19:02:33 pc-de-rami pkexec[5637]: air: Executing command [USER=root] [TTY=unknown] [CWD=/home/air] [COMMAND=/usr/local/bin/air-installer]

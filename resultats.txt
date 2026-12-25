@@ -1,0 +1,49 @@
+OK    bureau demarre
+OK    gestionnaire de fenetres
+OK    nom du systeme AIR OS 1 Beta
+OK    nom de l'appareil
+OK    volume nomme AIR_OS_1_BETA
+OK    theme AIR OS applique
+OK    configuration ouverte au demarrage
+OK    Wi-Fi : vrai reseau detecte
+OK    Wi-Fi : mauvais mot de passe refuse
+OK    Wi-Fi : connexion avec mot de passe
+OK    configuration : nom
+OK    configuration : fuseau
+OK    configuration : code PIN
+OK    configuration : terminee
+OK    Parametres ouverts
+OK    tous les modules des Parametres existent
+OK    Parametres : un clic ouvre le module Souris
+OK    Parametres : un clic coupe le son
+OK    Parametres : un clic active le mode sombre
+OK    Parametres : un clic change le fond d'ecran
+OK    Parametres : resolution lue
+OK    Parametres : fuseau par pkexec
+OK    tous les modules avances s'ouvrent
+OK    zone d'horloge epuree
+OK    mode sombre
+OK    Linux : binaire ELF
+OK    Linux : .run
+OK    Linux : AppImage
+OK    Windows : .exe avec Proton
+OK    Windows : .msi avec Proton
+OK    .msi et .exe : Proton par defaut
+OK    Proton detecte par les Parametres
+NOTE  proton : /home/air/.local/share/Steam/compatibilitytools.d/UMU-Proton-11.0-2e-x86_64/proton 
+NOTE  services en echec : 
+NOTE  memoire utilisee : 4150 Mo
+OK    installation : disque pret
+OK    installe : demarre depuis le disque
+OK    installe : nom garde
+OK    installe : le code PIN est demande
+NOTE  code saisi : shift
+OK    installe : session ouverte avec le code PIN
+OK    installe : la configuration ne revient pas
+OK    installe : sudo protege par le code
+OK    installe : trousseau pacman
+OK    installe : mises a jour possibles
+NOTE  installe : services en echec : 
+NOTE  installe : espace utilise 4,6G
+NOTE  mobile : configuration affichee 221 s apres le demarrage
+NOTE  mobile : memoire utilisee 1122/2896 Mo

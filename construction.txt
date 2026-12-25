@@ -1,0 +1,199 @@
+== paquets les plus lourds
+1218 pipewire-alsa
+725 fuse-common
+308 firefox
+283 qt6-webengine
+169 lib32-llvm-libs
+151 linux
+150 linux-firmware-intel
+147 llvm-libs
+136 qt6-declarative
+106 noto-fonts
+104 linux-firmware-nvidia
+74 python
+72 perl
+67 qt6-base
+57 plasma-workspace
+57 breeze-icons
+55 sof-firmware
+55 linux-firmware-atheros
+55 lib32-mesa
+54 mesa
+54 gtk4
+53 gtk3
+50 glibc
+50 ffmpeg
+44 lib32-gcc-libs
+43 vulkan-intel
+43 lib32-vulkan-intel
+43 icu
+43 grub
+43 binutils
+42 vlc
+42 systemd
+42 plasma-desktop
+41 ghostscript
+38 kate
+38 glib2
+38 breeze
+37 lib32-icu
+36 linux-firmware-mediatek
+34 intel-ucode
+total 92856
+-rw-r--r-- 1 root root   307200 Nov 25 07:06 amd-ucode.img
+-rw------- 1 root root 60501420 Dec 25 18:40 initramfs-linux.img
+-rw-r--r-- 1 root root 16774144 Nov 10 18:01 intel-ucode.img
+drwxr-xr-x 2 root root     4096 Dec 25 18:38 memtest86+
+-rw-r--r-- 1 root root 17490432 Dec 25 18:38 vmlinuz-linux
+[mkarchiso] INFO: Done! customize_airootfs.sh run successfully.
+[mkarchiso] INFO: Copying /boot out of the airootfs...
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+== paquets les plus lourds
+1218 pipewire-alsa
+725 fuse-common
+308 firefox
+283 qt6-webengine
+169 lib32-llvm-libs
+151 linux
+150 linux-firmware-intel
+147 llvm-libs
+136 qt6-declarative
+106 noto-fonts
+104 linux-firmware-nvidia
+74 python
+72 perl
+67 qt6-base
+57 plasma-workspace
+57 breeze-icons
+55 sof-firmware
+55 linux-firmware-atheros
+55 lib32-mesa
+54 mesa
+54 gtk4
+53 gtk3
+50 glibc
+50 ffmpeg
+44 lib32-gcc-libs
+43 vulkan-intel
+43 lib32-vulkan-intel
+43 icu
+43 grub
+43 binutils
+42 vlc
+42 systemd
+42 plasma-desktop
+41 ghostscript
+38 kate
+38 glib2
+38 breeze
+37 lib32-icu
+36 linux-firmware-mediatek
+34 intel-ucode
+total 92856
+-rw-r--r-- 1 root root   307200 Nov 25 07:06 amd-ucode.img
+-rw------- 1 root root 60501420 Dec 25 18:40 initramfs-linux.img
+-rw-r--r-- 1 root root 16774144 Nov 10 18:01 intel-ucode.img
+drwxr-xr-x 2 root root     4096 Dec 25 18:38 memtest86+
+-rw-r--r-- 1 root root 17490432 Dec 25 18:38 vmlinuz-linux
+[mkarchiso] INFO: Done! customize_airootfs.sh run successfully.
+[mkarchiso] INFO: Copying /boot out of the airootfs...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Creating a list of installed packages on live-enviroment...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Preparing kernel and initramfs for the ISO 9660 file system...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Setting up SYSLINUX for BIOS booting...
+[mkarchiso] INFO: Done! SYSLINUX set up for BIOS booting successfully.
+[mkarchiso] INFO: Setting up systemd-boot for UEFI booting...
+[mkarchiso] INFO: Setting up systemd-boot for mixed mode booting...
+[mkarchiso] INFO: Creating FAT image of size: 85 MiB...
+mkfs.fat 4.2 (2021-01-31)
+[mkarchiso] INFO: Preparing kernel and initramfs for the FAT file system...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Done! systemd-boot set up for UEFI booting successfully.
+[mkarchiso] INFO: Cleaning up in pacstrap location...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Creating SquashFS image, this may take some time...
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on /tmp/air-os-travail/iso/iso/airos/x86_64/airootfs.sfs, block size 1048576.
+[/                                                           ]     0/46037   0%[/                                                         ]    800/178818   0%[\                                                         ]   2200/178818   1%[=========-                                                ]  29000/178818  16%[=========|                                                ]  29100/178818  16%[===========|                                              ]  35900/178818  20%Unrecognised xattr prefix system.posix_acl_default
+Unrecognised xattr prefix system.posix_acl_access
+Unrecognised xattr prefix system.posix_acl_default
+
+[=========================================================-] 178818/178818 100%
+
+Exportable Squashfs 4.0 filesystem, xz compressed, data block size 1048576
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 1867115.18 Kbytes (1823.35 Mbytes)
+	35.71% of uncompressed filesystem size (5228943.23 Kbytes)
+Inode table size 1892482 bytes (1848.13 Kbytes)
+	21.83% of uncompressed inode table size (8670950 bytes)
+Directory table size 2435190 bytes (2378.12 Kbytes)
+	34.14% of uncompressed directory table size (7133969 bytes)
+Xattr table size 118 bytes (0.12 Kbytes)
+	49.17% of uncompressed xattr table size (240 bytes)
+Number of duplicate files found 11747
+Number of inodes 241441
+Number of files 167610
+Number of fragments 2548
+Number of symbolic links 63457
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 10374
+Number of hard-links 1841
+Number of ids (unique uids + gids) 14
+Number of uids 6
+	root (0)
+	unknown (1000)
+	tss (971)
+	unknown (965)
+	systemd-imds (977)
+	systemd-timesync (972)
+Number of gids 14
+	root (0)
+	unknown (209)
+	unknown (102)
+	unknown (1000)
+	ftp (11)
+	tty (5)
+	dbus (81)
+	utmp (996)
+	games (50)
+	tss (971)
+	unknown (965)
+	systemd-imds (977)
+	systemd-timesync (972)
+	systemd-journal (981)
+[mkarchiso] INFO: Creating checksum file for self-test...
+[mkarchiso] INFO: Done!
+[mkarchiso] INFO: Removing pacstrap directory...
+[mkarchiso] INFO: Creating ISO image...
+xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 1798220273
+Drive current: -outdev 'stdio:/air/sortie/AIR-OS-1-Beta-x86_64.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  109g free
+Added to ISO image: directory '/'='/tmp/air-os-travail/iso/iso'
+xorriso : UPDATE :     106 files added in 1 seconds
+xorriso : UPDATE :     106 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 432 bytes from file '/tmp/air-os-travail/iso/iso/boot/syslinux/isohdpfx.bin'
+libisofs: NOTE : Automatically adjusted MBR geometry to 1023/119/32
+libisofs: NOTE : Aligned image size to cylinder size by 179 blocks
+xorriso : UPDATE :  9.45% done
+ISO image produced: 1017432 sectors
+Written to medium : 1017432 sectors at LBA 0
+Writing to 'stdio:/air/sortie/AIR-OS-1-Beta-x86_64.iso' completed successfully.
+
+[mkarchiso] INFO: Done!
+2.0G	/air/sortie/AIR-OS-1-Beta-x86_64.iso
+[mkarchiso] INFO: Removing the working directory...
+[mkarchiso] INFO: Done!
+total 2034872
+-rw-r--r-- 1 root root 2083700736 Dec 25 17:50 AIR-OS-1-Beta-x86_64.iso
+-rw-r--r-- 1 root root         91 Dec 25 17:50 AIR-OS-1-Beta-x86_64.iso.sha256

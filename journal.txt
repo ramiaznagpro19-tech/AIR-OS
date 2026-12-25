@@ -1,0 +1,400 @@
+                                                      #6  0x00007f65c34967c2 _ZN7QThread4execEv (libQt6Core.so.6 + 0x2c07c2)
+                                                      #7  0x00007f65c29fe951 n/a (libQt6DBus.so.6 + 0x39951)
+                                                      #8  0x00007f65c354b49b n/a (libQt6Core.so.6 + 0x37549b)
+                                                      #9  0x00007f65c304b222 n/a (libc.so.6 + 0x98222)
+                                                      #10 0x00007f65c30d3c6c n/a (libc.so.6 + 0x120c6c)
+                                                      ELF object binary architecture: AMD x86-64
+déc. 25 19:01:01 pc-de-rami (coredump-worker)[4481]: Process 4456 (kioworker) of user 1000 dumped core.
+                                                      
+                                                      Stack trace of thread 4456:
+                                                      #0  0x00007f3a10ae22fc n/a (libc.so.6 + 0x9a2fc)
+                                                      #1  0x00007f3a10a865d0 raise (libc.so.6 + 0x3e5d0)
+                                                      #2  0x00007f3a10a6d685 abort (libc.so.6 + 0x25685)
+                                                      #3  0x00007f3a10a6e704 n/a (libc.so.6 + 0x26704)
+                                                      #4  0x00007f3a10aec9ac n/a (libc.so.6 + 0xa49ac)
+                                                      #5  0x00007f3a10aeca54 n/a (libc.so.6 + 0xa4a54)
+                                                      #6  0x00007f3a10aee517 n/a (libc.so.6 + 0xa6517)
+                                                      #7  0x00007f3a0bd1832a n/a (libfontconfig.so.1 + 0x2f32a)
+                                                      #8  0x00007f3a0bd1b26d FcRuleDestroy (libfontconfig.so.1 + 0x3226d)
+                                                      #9  0x00007f3a0bd06e51 n/a (libfontconfig.so.1 + 0x1de51)
+                                                      #10 0x00007f3a0bcf7dc9 n/a (libfontconfig.so.1 + 0xedc9)
+                                                      #11 0x00007f3a0bd06e51 n/a (libfontconfig.so.1 + 0x1de51)
+                                                      #12 0x00007f3a0bcf28b2 n/a (libfontconfig.so.1 + 0x98b2)
+                                                      #13 0x00007f3a0ed4d4d9 _ZN19QFontconfigDatabaseD0Ev (libQt6Gui.so.6 + 0x6fb4d9)
+                                                      #14 0x00007f3a0a3fd6ff n/a (libqoffscreen.so + 0x146ff)
+                                                      #15 0x00007f3a0e809b4e _ZN22QGuiApplicationPrivateD1Ev (libQt6Gui.so.6 + 0x1b7b4e)
+                                                      #16 0x00007f3a0a784705 _ZN19QApplicationPrivateD0Ev (libQt6Widgets.so.6 + 0xf6705)
+                                                      #17 0x00007f3a0ae3ec7b kdemain (thumbnail.so + 0xcc7b)
+                                                      #18 0x000055e12cfe1339 n/a (kioworker + 0x1339)
+                                                      #19 0x00007f3a10a6f781 n/a (libc.so.6 + 0x27781)
+                                                      #20 0x00007f3a10a6f8b9 __libc_start_main (libc.so.6 + 0x278b9)
+                                                      #21 0x000055e12cfe1605 n/a (kioworker + 0x1605)
+                                                      
+                                                      Stack trace of thread 4465:
+                                                      #0  0x00007f3a10ae8ac2 n/a (libc.so.6 + 0xa0ac2)
+                                                      #1  0x00007f3a10b59f27 ppoll (libc.so.6 + 0x111f27)
+                                                      #2  0x00007f3a0fae7c9e n/a (libglib-2.0.so.0 + 0x6ac9e)
+                                                      #3  0x00007f3a0fae7db5 g_main_context_iteration (libglib-2.0.so.0 + 0x6adb5)
+                                                      #4  0x00007f3a11126bd2 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt6Core.so.6 + 0x4bbbd2)
+                                                      #5  0x00007f3a10dfeab4 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt6Core.so.6 + 0x193ab4)
+                                                      #6  0x00007f3a10f2b7c2 _ZN7QThread4execEv (libQt6Core.so.6 + 0x2c07c2)
+                                                      #7  0x00007f3a10493951 n/a (libQt6DBus.so.6 + 0x39951)
+                                                      #8  0x00007f3a10fe049b n/a (libQt6Core.so.6 + 0x37549b)
+                                                      #9  0x00007f3a10ae0222 n/a (libc.so.6 + 0x98222)
+                                                      #10 0x00007f3a10b68c6c n/a (libc.so.6 + 0x120c6c)
+                                                      ELF object binary architecture: AMD x86-64
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami plasma-apply-lookandfeel[4485]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami kded6[753]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kwin_wayland[750]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami kwalletd6[1718]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami DiscoverNotifier[1176]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami plasmashell[761]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:01 pc-de-rami ksecretd[1299]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami polkit-kde-authentication-agent-1[1058]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami xdg-desktop-portal-kde[1292]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami kaccess[1057]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:01 pc-de-rami python3[4496]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:02 pc-de-rami kwin_wayland[750]: link #g917 is undefined!
+déc. 25 19:01:02 pc-de-rami kwin_wayland[750]: link #g949 is undefined!
+déc. 25 19:01:02 pc-de-rami kwin_wayland[750]: link #g969 is undefined!
+déc. 25 19:01:12 pc-de-rami kernel: kauditd_printk_skb: 10 callbacks suppressed
+déc. 25 19:01:12 pc-de-rami dolphin[4601]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:12 pc-de-rami dolphin[4601]: Unknown class  ""  in session saved data!
+déc. 25 19:01:12 pc-de-rami kwin_wayland[750]: link #g917 is undefined!
+déc. 25 19:01:12 pc-de-rami kwin_wayland[750]: link #g949 is undefined!
+déc. 25 19:01:12 pc-de-rami kwin_wayland[750]: link #g969 is undefined!
+déc. 25 19:01:13 pc-de-rami kioworker[4630]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:13 pc-de-rami kioworker[4628]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:13 pc-de-rami kioworker[4626]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:13 pc-de-rami kioworker[4622]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:13 pc-de-rami kioworker[4624]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:20 pc-de-rami kernel: kauditd_printk_skb: 6 callbacks suppressed
+déc. 25 19:01:20 pc-de-rami (coredump-worker)[4648]: Process 4630 (kioworker) of user 1000 dumped core.
+                                                      
+                                                      Stack trace of thread 4630:
+                                                      #0  0x00007f0f03e9d808 n/a (libKF6KIOCore.so.6 + 0x91808)
+                                                      #1  0x00007f0f035636f0 n/a (libc.so.6 + 0x3e6f0)
+                                                      #2  0x00007f0f035ce02b __libc_free (libc.so.6 + 0xa902b)
+                                                      #3  0x00007f0efe381d4b n/a (libexpat.so.1 + 0x1cd4b)
+                                                      #4  0x00007f0efe36d436 XML_ParserFree (libexpat.so.1 + 0x8436)
+                                                      #5  0x00007f0efe7f8d41 n/a (libfontconfig.so.1 + 0x32d41)
+                                                      #6  0x00007f0efe7f98ff n/a (libfontconfig.so.1 + 0x338ff)
+                                                      #7  0x00007f0efe7f9a43 n/a (libfontconfig.so.1 + 0x33a43)
+                                                      #8  0x00007f0efe7e4938 n/a (libfontconfig.so.1 + 0x1e938)
+                                                      #9  0x00007f0efe7cfa36 n/a (libfontconfig.so.1 + 0x9a36)
+                                                      #10 0x00007f0efe7cfafd n/a (libfontconfig.so.1 + 0x9afd)
+                                                      #11 0x00007f0f0182a4d0 _ZN19QFontconfigDatabaseD0Ev (libQt6Gui.so.6 + 0x6fb4d0)
+                                                      #12 0x00007f0efceda6ff n/a (libqoffscreen.so + 0x146ff)
+                                                      #13 0x00007f0f012e6b4e _ZN22QGuiApplicationPrivateD1Ev (libQt6Gui.so.6 + 0x1b7b4e)
+                                                      #14 0x00007f0efd261705 _ZN19QApplicationPrivateD0Ev (libQt6Widgets.so.6 + 0xf6705)
+                                                      #15 0x00007f0efd91bc7b kdemain (thumbnail.so + 0xcc7b)
+                                                      #16 0x00005619a76ca339 n/a (kioworker + 0x1339)
+                                                      #17 0x00007f0f0354c781 n/a (libc.so.6 + 0x27781)
+                                                      #18 0x00007f0f0354c8b9 __libc_start_main (libc.so.6 + 0x278b9)
+                                                      #19 0x00005619a76ca605 n/a (kioworker + 0x1605)
+                                                      
+                                                      Stack trace of thread 4631:
+                                                      #0  0x00007f0f035c5ac2 n/a (libc.so.6 + 0xa0ac2)
+                                                      #1  0x00007f0f03636f27 ppoll (libc.so.6 + 0x111f27)
+                                                      #2  0x00007f0f025c4c9e n/a (libglib-2.0.so.0 + 0x6ac9e)
+                                                      #3  0x00007f0f025c4db5 g_main_context_iteration (libglib-2.0.so.0 + 0x6adb5)
+                                                      #4  0x00007f0f03c03bd2 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt6Core.so.6 + 0x4bbbd2)
+                                                      #5  0x00007f0f038dbab4 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt6Core.so.6 + 0x193ab4)
+                                                      #6  0x00007f0f03a087c2 _ZN7QThread4execEv (libQt6Core.so.6 + 0x2c07c2)
+                                                      #7  0x00007f0f02f70951 n/a (libQt6DBus.so.6 + 0x39951)
+                                                      #8  0x00007f0f03abd49b n/a (libQt6Core.so.6 + 0x37549b)
+                                                      #9  0x00007f0f035bd222 n/a (libc.so.6 + 0x98222)
+                                                      #10 0x00007f0f03645c6c n/a (libc.so.6 + 0x120c6c)
+                                                      ELF object binary architecture: AMD x86-64
+déc. 25 19:01:20 pc-de-rami plasma-apply-lookandfeel[4652]: /usr/share/Kvantum/Fluent-round/Fluent-roundDark.svg:7987:6: Could not resolve property: paint0_linear
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-dark/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:20 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/close.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/maximize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svg', because: Aucun fichier ou dossier
+déc. 25 19:01:21 pc-de-rami kded6[753]: Cannot open file '/home/air/.local/share/aurorae/themes/Fluent-round-light/minimize.svgz', because: Aucun fichier ou dossier
+déc. 25 19:01:50 pc-de-rami kernel: warning: `wine_sechost_se' uses wireless extensions which will stop working for Wi-Fi 7 hardware; use nl80211
+déc. 25 19:01:52 pc-de-rami kernel: kauditd_printk_skb: 31 callbacks suppressed
+déc. 25 19:02:22 pc-de-rami kernel: kauditd_printk_skb: 15 callbacks suppressed

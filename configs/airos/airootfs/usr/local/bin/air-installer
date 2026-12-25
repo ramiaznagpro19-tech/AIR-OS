@@ -190,6 +190,8 @@ def main():
         raise SystemExit("Disque introuvable, utilisé ou non confirmé. Rien n'a été effacé.")
     if not choisi["assez"]:
         raise SystemExit("Ce disque est trop petit : 12 Go minimum. Rien n'a été effacé.")
+    # le PC ne doit pas se mettre en veille au milieu de l'installation
+    veille = subprocess.Popen(["systemd-inhibit", "--what=sleep:idle:handle-lid-switch", "--who=AIR OS", "--why=Installation en cours", "sleep", "infinity"])
     try:
         installer(choisi["chemin"], choisi["externe"])
         progres(98, "Finitions")
@@ -197,6 +199,7 @@ def main():
     except (RuntimeError, OSError, ValueError) as e:
         raise SystemExit("L'installation a échoué. " + str(e))
     finally:
+        veille.terminate()
         subprocess.run(["umount", "-R", CIBLE], capture_output=True)
     progres(100, "Terminé")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construit l'ISO AIR OS 1. A lancer en root sur Arch Linux (ou dans le conteneur archlinux).
+# Construit l'ISO AIR OS 1 Beta. A lancer en root sur Arch Linux (ou dans le conteneur archlinux).
 #   scripts/construire-air-os.sh [dossier_de_sortie]
 set -euo pipefail
 racine="$(cd "$(dirname "$0")/.." && pwd)"
@@ -52,5 +52,5 @@ manque="$(comm -23 <(grep -Ev '^\s*(#|$)' "$profil/packages.x86_64" | sort -u) \
 if [[ -n "$manque" ]]; then echo "::error::Paquets introuvables : ${manque//$'\n'/ }"; exit 1; fi
 
 "$racine/archiso/mkarchiso" -v -r -w "$travail/iso" -o "$sortie" "$profil"
-cd "$sortie"; sha256sum AIR-OS-1-x86_64.iso > AIR-OS-1-x86_64.iso.sha256
+cd "$sortie"; sha256sum AIR-OS-1-Beta-x86_64.iso > AIR-OS-1-Beta-x86_64.iso.sha256
 ls -l "$sortie"

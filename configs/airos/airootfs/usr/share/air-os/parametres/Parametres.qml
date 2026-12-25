@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import "../commun"
 
 ApplicationWindow {
     id: fen
@@ -21,6 +22,9 @@ ApplicationWindow {
     readonly property color accent: sombre ? "#4cc2ff" : "#0067c0"
     readonly property color surAccent: sombre ? "#000000" : "#ffffff"
     property string page: pageInitiale
+    readonly property var leReseau: reseau
+    readonly property var etat: systeme.etat
+    function sur(...p) { return recherche === "" && p.includes(page) }
     property bool volet: false
     property string recherche: ""
     color: fond
@@ -31,9 +35,9 @@ ApplicationWindow {
     readonly property var sections: [
         { id: "accueil", nom: "Accueil", lignes: [] },
         { id: "systeme", nom: "Système", lignes: [
-            { t: "Affichage", d: "Écrans, résolution, échelle, orientation", m: "kcm_kscreen" },
+            { t: "Affichage avancé", d: "Plusieurs écrans, fréquence, couleurs", m: "kcm_kscreen" },
             { t: "Éclairage nocturne", d: "Couleurs plus chaudes le soir", m: "kcm_nightlight" },
-            { t: "Son", d: "Volume, sortie, micro", m: "kcm_pulseaudio" },
+            { t: "Son avancé", d: "Sortie, micro, volume par application", m: "kcm_pulseaudio" },
             { t: "Notifications", d: "Alertes et mode Ne pas déranger", m: "kcm_notifications" },
             { t: "Alimentation et batterie", d: "Veille, économie d'énergie", m: "kcm_powerdevilprofilesconfig" },
             { t: "Fenêtres multitâches", d: "Bureaux virtuels, bords d'écran", m: "kcm_kwin_virtualdesktops" },
@@ -41,14 +45,14 @@ ApplicationWindow {
             { t: "Gestionnaire des tâches", d: "Processeur, mémoire, applications ouvertes", m: "app:plasma-systemmonitor" },
             { t: "Tous les réglages avancés", d: "Ouvrir la liste complète du système", m: "app:systemsettings" }] },
         { id: "bluetooth", nom: "Bluetooth et appareils", lignes: [
-            { t: "Bluetooth", d: "Appareils associés", m: "kcm_bluetooth" },
+            { t: "Appareils Bluetooth", d: "Ajouter ou retirer un appareil", m: "kcm_bluetooth" },
             { t: "Imprimantes", d: "Ajouter ou régler une imprimante", m: "kcm_printer_manager" },
             { t: "Souris", d: "Vitesse, boutons, défilement", m: "kcm_mouse" },
             { t: "Pavé tactile", d: "Toucher, gestes", m: "kcm_touchpad" },
             { t: "Écran tactile", d: "Associer l'écran tactile", m: "kcm_touchscreen" },
-            { t: "Clavier", d: "Disposition AZERTY, QWERTY et autres", m: "kcm_keyboard" }] },
+            { t: "Clavier avancé", d: "Raccourcis, plusieurs dispositions", m: "kcm_keyboard" }] },
         { id: "reseau", nom: "Réseau et Internet", lignes: [
-            { t: "Wi-Fi et connexions", d: "Réseaux, VPN, Ethernet", m: "kcm_networkmanagement" },
+            { t: "Réseau avancé", d: "VPN, Ethernet, réseaux enregistrés", m: "kcm_networkmanagement" },
             { t: "Proxy", d: "Serveur intermédiaire", m: "kcm_proxy" }] },
         { id: "perso", nom: "Personnalisation", lignes: [
             { t: "Couleurs", d: "Couleur d'accentuation", m: "kcm_colors" },
@@ -77,7 +81,7 @@ ApplicationWindow {
             { t: "Clavier à l'écran", d: "Choisir le clavier virtuel", m: "kcm_virtualkeyboard" }] },
         { id: "securite", nom: "Confidentialité et sécurité", lignes: [
             { t: "Historique d'activité", d: "Fichiers et applications récents", m: "kcm_recentFiles" },
-            { t: "Autorisations des applications", d: "Accès accordés aux applications", m: "kcm_app-permissions" }] },
+            { t: "Écran de verrouillage", d: "Délai avant verrouillage", m: "kcm_screenlocker" }] },
         { id: "maj", nom: "Mise à jour", lignes: [
             { t: "Rechercher des mises à jour", d: "Système et applications", m: "app:plasma-discover" },
             { t: "Fréquence", d: "Mises à jour automatiques", m: "kcm_updates" }] }
@@ -126,6 +130,56 @@ ApplicationWindow {
             }
         }
         contentItem: null
+    }
+    component Glissiere: Slider {
+        id: g
+        property int valeur: 0
+        signal choisi(int v)
+        implicitWidth: fen.etroit ? 130 : 220; implicitHeight: 40
+        from: 0; to: 100; stepSize: 1
+        value: valeur
+        onMoved: envoi.restart()
+        onPressedChanged: if (!pressed) { envoi.stop(); choisi(Math.round(value)) }
+        Timer { id: envoi; interval: 150; onTriggered: g.choisi(Math.round(g.value)) }
+        Connections { target: g; function onValeurChanged() { if (!g.pressed && !envoi.running) g.value = g.valeur } }
+        background: Rectangle {
+            x: g.leftPadding; y: g.height / 2 - 2; width: g.availableWidth; height: 4; radius: 2; color: fen.sombre ? "#5a5f66" : "#8a8a8a"
+            Rectangle { width: g.visualPosition * parent.width; height: 4; radius: 2; color: fen.accent }
+        }
+        handle: Rectangle {
+            x: g.leftPadding + g.visualPosition * (g.availableWidth - width); y: g.height / 2 - 10
+            width: 20; height: 20; radius: 10; color: fen.carte; border.color: g.visualFocus ? fen.texte : fen.trait
+            Rectangle { anchors.centerIn: parent; width: g.pressed ? 10 : 12; height: width; radius: 6; color: fen.accent }
+        }
+    }
+    component Choix: ComboBox {
+        id: c
+        implicitWidth: fen.etroit ? 150 : 240; implicitHeight: 34
+        font.family: "Inter"; font.pixelSize: 14
+        contentItem: Texte { leftPadding: 12; rightPadding: 24; text: c.displayText; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter }
+        indicator: Image { x: c.width - 26; anchors.verticalCenter: parent.verticalCenter; source: fen.icone("fleche"); rotation: 90; width: 14; height: 14; sourceSize: Qt.size(28, 28) }
+        background: Rectangle { radius: 4; color: c.hovered ? fen.survol : fen.carte; border.color: c.visualFocus ? fen.texte : fen.sombre ? "#30ffffff" : "#30000000" }
+        delegate: ItemDelegate {
+            id: el
+            required property var model
+            required property int index
+            width: ListView.view ? ListView.view.width : 0; height: 36
+            highlighted: c.highlightedIndex === index
+            contentItem: Texte { text: el.model[c.textRole] ?? el.model.modelData; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter }
+            background: Rectangle { radius: 4; color: el.highlighted || c.currentIndex === el.index ? fen.survol : "transparent" }
+        }
+        popup: Popup {
+            y: c.height + 2; width: Math.max(c.width, 200); padding: 4
+            height: Math.min(contentItem.implicitHeight + 8, 300, fen.height - 80)
+            contentItem: ListView { clip: true; implicitHeight: contentHeight; model: c.popup.visible ? c.delegateModel : null; currentIndex: c.highlightedIndex; ScrollBar.vertical: ScrollBar { } }
+            background: Rectangle { radius: 8; color: fen.carte; border.color: fen.trait }
+        }
+    }
+    component Champ: TextField {
+        id: ch
+        implicitWidth: fen.etroit ? 130 : 200; implicitHeight: 34; leftPadding: 10
+        font.family: "Inter"; font.pixelSize: 14; color: fen.texte; placeholderTextColor: fen.gris
+        background: Rectangle { radius: 4; color: fen.fond; border.color: ch.activeFocus ? fen.accent : fen.sombre ? "#30ffffff" : "#30000000" }
     }
     component LigneModule: AbstractButton {
         id: l
@@ -341,6 +395,130 @@ ApplicationWindow {
                         }
                         Titre { text: "Applications" }
                     }
+                    // --- réglages intégrés
+                    ColumnLayout {
+                        visible: fen.sur("systeme")
+                        Layout.fillWidth: true; spacing: 4
+                        LigneOption {
+                            visible: fen.etat.volume >= 0
+                            titre: "Volume"; detail: fen.etat.muet ? "Son coupé" : fen.etat.volume + " %"
+                            Glissiere { valeur: Math.max(0, fen.etat.volume); onChoisi: v => systeme.reglerVolume(v); Accessible.name: "Volume" }
+                            Bouton { text: fen.etat.muet ? "Activer" : "Couper"; onClicked: systeme.couperSon(!fen.etat.muet) }
+                        }
+                        LigneOption { visible: fen.etat.volume < 0; titre: "Volume"; detail: "Aucune sortie audio détectée" }
+                        LigneOption {
+                            visible: fen.etat.luminosite >= 0
+                            titre: "Luminosité"; detail: fen.etat.luminosite + " %"
+                            Glissiere { from: 2; valeur: Math.max(2, fen.etat.luminosite); onChoisi: v => systeme.reglerLuminosite(v); Accessible.name: "Luminosité" }
+                        }
+                        LigneOption {
+                            visible: !!fen.etat.ecran
+                            titre: "Résolution"; detail: "Taille de l'image à l'écran"
+                            Choix {
+                                textRole: "texte"; valueRole: "id"
+                                model: fen.etat.ecran ? fen.etat.ecran.modes : []
+                                currentIndex: fen.etat.ecran ? fen.etat.ecran.modes.findIndex(m => m.id === fen.etat.ecran.mode) : -1
+                                onActivated: fen.changerEcran("mode", currentValue, fen.etat.ecran.mode)
+                                Accessible.name: "Résolution"
+                            }
+                        }
+                        LigneOption {
+                            visible: !!fen.etat.ecran
+                            titre: "Taille du texte et des éléments"; detail: "Plus grand, c'est plus facile à toucher"
+                            Choix {
+                                readonly property var valeurs: [100, 125, 150, 175, 200, 250, 300]
+                                model: valeurs.map(v => v + " %")
+                                currentIndex: fen.etat.ecran ? valeurs.indexOf(fen.etat.ecran.echelle) : -1
+                                onActivated: i => fen.changerEcran("scale", (valeurs[i] / 100).toString(), (fen.etat.ecran.echelle / 100).toString())
+                                Accessible.name: "Échelle"
+                            }
+                        }
+                        LigneOption {
+                            visible: !!fen.etat.ecran
+                            titre: "Orientation"; detail: "Paysage ou portrait"
+                            Choix {
+                                readonly property var codes: [1, 2, 4, 8]
+                                readonly property var noms: ["none", "left", "inverted", "right"]
+                                model: ["Paysage", "Portrait", "Paysage retourné", "Portrait retourné"]
+                                currentIndex: fen.etat.ecran ? codes.indexOf(fen.etat.ecran.rotation) : -1
+                                onActivated: i => fen.changerEcran("rotation", noms[i], noms[Math.max(0, codes.indexOf(fen.etat.ecran.rotation))])
+                                Accessible.name: "Orientation"
+                            }
+                        }
+                        LigneOption {
+                            visible: fen.etat.profil !== ""
+                            titre: "Mode d'alimentation"; detail: fen.etat.batterie >= 0 ? "Batterie : " + fen.etat.batterie + " %" : "Vitesse ou économie d'énergie"
+                            Choix {
+                                readonly property var codes: ["power-saver", "balanced", "performance"]
+                                model: ["Économie", "Équilibré", "Performances"]
+                                currentIndex: codes.indexOf(fen.etat.profil)
+                                onActivated: i => systeme.choisirProfil(codes[i])
+                                Accessible.name: "Mode d'alimentation"
+                            }
+                        }
+                        Titre { text: "Plus de réglages" }
+                    }
+                    ColumnLayout {
+                        visible: fen.sur("bluetooth")
+                        Layout.fillWidth: true; spacing: 4
+                        LigneOption {
+                            titre: "Bluetooth"; detail: fen.etat.bluetooth < 0 ? "Aucun Bluetooth détecté sur cet appareil" : fen.etat.bluetooth ? "Activé" : "Désactivé"
+                            Bascule { visible: fen.etat.bluetooth >= 0; checked: fen.etat.bluetooth === 1; onToggled: { systeme.activerBluetooth(checked); checked = Qt.binding(() => fen.etat.bluetooth === 1) } Accessible.name: "Bluetooth" }
+                        }
+                    }
+                    ListeWifi {
+                        visible: fen.sur("reseau")
+                        Layout.fillWidth: true; Layout.bottomMargin: 8
+                        reseau: fen.leReseau; interrupteur: true
+                        texte: fen.texte; gris: fen.gris; carte: fen.carte; survol: fen.survol; trait: fen.trait; accent: fen.accent; surAccent: fen.surAccent
+                        alerte: fen.sombre ? "#ff99a4" : "#c42b1c"
+                    }
+                    ColumnLayout {
+                        visible: fen.sur("comptes")
+                        Layout.fillWidth: true; spacing: 4
+                        LigneOption {
+                            titre: "Nom de l'appareil"; detail: systeme.appareil
+                            Champ { id: nouveauNom; maximumLength: 19; placeholderText: "Nouveau nom"; onAccepted: if (text.trim() !== "") systeme.renommer(text) }
+                            Bouton { text: "Renommer"; enabled: nouveauNom.text.trim() !== "" && !systeme.enCours.includes("nom"); onClicked: systeme.renommer(nouveauNom.text) }
+                        }
+                        LigneOption {
+                            titre: "Code PIN"; detail: "4 à 8 chiffres, demandé à l'ouverture"
+                            Champ { id: nouveauPin; maximumLength: 8; echoMode: TextInput.Password; inputMethodHints: Qt.ImhDigitsOnly; placeholderText: "Nouveau code"; validator: RegularExpressionValidator { regularExpression: /[0-9]*/ } }
+                            Bouton { text: "Enregistrer"; enabled: nouveauPin.text.length >= 4 && !systeme.enCours.includes("pin"); onClicked: { systeme.changerPin(nouveauPin.text); nouveauPin.text = "" } }
+                        }
+                        Titre { text: "Plus de réglages" }
+                    }
+                    ColumnLayout {
+                        visible: fen.sur("heure")
+                        Layout.fillWidth: true; spacing: 4
+                        LigneOption {
+                            titre: "Fuseau horaire"; detail: "Règle l'heure de l'appareil"
+                            Choix { model: systeme.listes.fuseaux; currentIndex: systeme.listes.fuseaux.indexOf(systeme.fuseau); onActivated: i => systeme.choisirFuseau(systeme.listes.fuseaux[i]); Accessible.name: "Fuseau horaire" }
+                        }
+                        LigneOption {
+                            titre: "Langue"; detail: "S'applique à la prochaine ouverture de session"
+                            Choix { textRole: "natif"; valueRole: "c"; model: systeme.listes.langues; currentIndex: systeme.listes.langues.findIndex(l => l.c === systeme.langue); onActivated: systeme.choisirLangue(currentValue); Accessible.name: "Langue" }
+                        }
+                        LigneOption {
+                            titre: "Clavier"; detail: "Disposition des touches"
+                            Choix { textRole: "n"; valueRole: "x"; model: systeme.listes.claviers; currentIndex: systeme.listes.claviers.findIndex(k => k.x === systeme.clavier); onActivated: systeme.choisirClavier(currentValue); Accessible.name: "Clavier" }
+                        }
+                        Titre { text: "Plus de réglages" }
+                    }
+                    ColumnLayout {
+                        visible: fen.sur("maj")
+                        Layout.fillWidth: true; spacing: 4
+                        LigneOption {
+                            visible: systeme.live
+                            titre: "Installer AIR OS sur un disque"; detail: "Pour garder vos fichiers, vos applications et votre configuration"
+                            Bouton { principal: true; text: "Installer"; onClicked: systeme.refaireConfiguration() }
+                        }
+                        LigneOption {
+                            visible: !systeme.live
+                            titre: "Refaire la configuration"; detail: "Langue, clavier, nom, PIN, Wi-Fi. Vos fichiers sont gardés."
+                            Bouton { text: "Recommencer"; onClicked: systeme.refaireConfiguration() }
+                        }
+                    }
                     // --- modules
                     Repeater {
                         model: fen.recherche === "" ? fen.section.lignes : []
@@ -348,7 +526,7 @@ ApplicationWindow {
                     }
                     // --- informations système
                     ColumnLayout {
-                        visible: fen.recherche === "" && (fen.page === "systeme" || fen.page === "accueil")
+                        visible: fen.recherche === "" && (fen.page === "maj" || fen.page === "accueil")
                         Layout.fillWidth: true; spacing: 4
                         Titre { text: "Informations système" }
                         Carte {
@@ -364,6 +542,39 @@ ApplicationWindow {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    // --- retour arrière automatique si l'écran devient illisible
+    property var retourEcran: null
+    function changerEcran(cle, valeur, avant) {
+        if (String(valeur) === String(avant)) return
+        systeme.reglerEcran(cle, String(valeur))
+        retourEcran = { cle: cle, avant: String(avant) }
+        compte.reste = 15; compte.start()
+    }
+    Timer {
+        id: compte
+        property int reste: 0
+        interval: 1000; repeat: true
+        onTriggered: if (--reste <= 0) { stop(); systeme.reglerEcran(fen.retourEcran.cle, fen.retourEcran.avant); fen.retourEcran = null }
+    }
+    Rectangle {
+        anchors.fill: parent; color: "#60000000"; visible: fen.retourEcran !== null; z: 5
+        MouseArea { anchors.fill: parent }
+        Rectangle {
+            anchors.centerIn: parent; width: Math.min(400, parent.width - 24); height: garder.implicitHeight + 40; radius: 8; color: fen.carte; border.color: fen.trait
+            Column {
+                id: garder
+                x: 20; y: 20; width: parent.width - 40; spacing: 12
+                Texte { width: parent.width; wrapMode: Text.Wrap; text: "Garder cet affichage ?"; font.pixelSize: 18; font.weight: Font.DemiBold }
+                Texte { width: parent.width; wrapMode: Text.Wrap; color: fen.gris; text: "Retour à l'ancien réglage dans " + compte.reste + " s." }
+                Row {
+                    spacing: 8
+                    Bouton { principal: true; text: "Garder"; onClicked: { compte.stop(); fen.retourEcran = null } }
+                    Bouton { text: "Annuler"; onClicked: { compte.reste = 0; compte.triggered() } }
                 }
             }
         }
@@ -388,14 +599,16 @@ ApplicationWindow {
     Rectangle {
         id: bulle
         property alias texte: msg.text
+        function montrer(m, a) { texte = m; alerte = a; visible = true; fermeture.interval = a ? 8000 : 3500; fermeture.restart() }
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 20 }
         width: Math.min(parent.width - 24, 560); height: msg.implicitHeight + 28; radius: 4
-        color: fen.sombre ? "#442726" : "#fde7e9"; border.color: fen.trait
+        property bool alerte: true
+        color: !alerte ? fen.carte : fen.sombre ? "#442726" : "#fde7e9"; border.color: fen.trait
         visible: false
         Texte { id: msg; anchors.centerIn: parent; width: parent.width - 32; wrapMode: Text.Wrap }
         Timer { id: fermeture; interval: 7000; onTriggered: bulle.visible = false }
     }
-    Connections { target: systeme; function onErreur(m) { bulle.texte = m; bulle.visible = true; fermeture.restart() } }
+    Connections { target: systeme; function onErreur(m) { bulle.montrer(m, true) } function onInfo(m) { bulle.montrer(m, false) } }
 
     FileDialog {
         id: choix

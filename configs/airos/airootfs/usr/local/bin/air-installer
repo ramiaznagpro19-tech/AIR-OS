@@ -1,0 +1,205 @@
+#!/usr/bin/python3
+"""Installe AIR OS sur un disque ENTIER (lancé avec pkexec depuis la session live).
+
+  air-installer --disques           liste JSON des disques possibles, sans rien modifier
+  air-installer < {"disque": "/dev/sdX", "confirme": "/dev/sdX"}
+Écrit « PROGRES n texte » pendant le travail.
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+
+CIBLE = "/run/air-cible"
+MINIMUM = 12 * 10**9
+UTILISATEUR = "air"
+
+
+def sortie(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+
+
+def executer(*cmd, entree=None):
+    r = subprocess.run(cmd, input=entree, text=True, capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"{os.path.basename(cmd[0])} : {(r.stderr or r.stdout).strip()[-300:]}")
+    return r.stdout
+
+
+def progres(n, texte):
+    print(f"PROGRES {n} {texte}", flush=True)
+
+
+def aplatir(noeuds):
+    for n in noeuds:
+        yield n
+        yield from aplatir(n.get("children", []))
+
+
+def trier(arbre):
+    """Disques entiers proposés : jamais le support de démarrage, ni un disque en cours d'utilisation."""
+    liste = []
+    for d in arbre["blockdevices"]:
+        if d["type"] != "disk" or d["ro"] or not d["size"] or re.match(r"/dev/(zram|loop|ram|fd|sr)", d["path"]):
+            continue
+        dedans = list(aplatir([d]))
+        if any(m for n in dedans for m in (n.get("mountpoints") or [])):
+            continue
+        systemes = {(n.get("fstype") or "").lower() for n in dedans}
+        if any((n.get("label") or "").startswith("AIR_OS_1") for n in dedans):
+            continue
+        liste.append({
+            "chemin": d["path"], "nom": (d.get("model") or "Disque").strip(), "taille": d["size"],
+            "externe": bool(d["rm"]) or d.get("tran") == "usb", "assez": d["size"] >= MINIMUM,
+            "windows": bool(systemes & {"ntfs", "bitlocker"}), "vide": len(dedans) == 1 and not d.get("fstype"),
+        })
+    return liste
+
+
+def disques():
+    return trier(json.loads(sortie("lsblk", "-J", "-b", "-o", "PATH,TYPE,SIZE,MODEL,RM,RO,TRAN,FSTYPE,LABEL,MOUNTPOINTS") or '{"blockdevices":[]}'))
+
+
+def ecrire(chemin, texte, mode=0o644):
+    chemin = CIBLE + chemin
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    with open(chemin, "w", encoding="utf8") as f:
+        f.write(texte)
+    os.chmod(chemin, mode)
+
+
+def retirer(*chemins):
+    for c in chemins:
+        c = CIBLE + c
+        if os.path.islink(c) or os.path.isfile(c):
+            os.remove(c)
+
+
+def partition(disque, n):
+    return f"{disque}{'p' if disque[-1].isdigit() else ''}{n}"
+
+
+def sans_ouverture_auto(texte):
+    """Retire la section [Autologin] : le code PIN est alors demandé."""
+    garde, dedans = [], False
+    for ligne in texte.splitlines():
+        if ligne.startswith("["):
+            dedans = ligne.strip() == "[Autologin]"
+        if not dedans:
+            garde.append(ligne)
+    return "\n".join(garde).strip() + "\n"
+
+
+def copier():
+    fini = threading.Event()
+
+    def suivre():
+        # environ 4 Go une fois compressé ; la barre n'est qu'indicative et reste sous 75 %
+        while not fini.wait(2):
+            progres(min(74, 10 + int(64 * shutil.disk_usage(CIBLE).used / 4.5e9)), "Copie des fichiers")
+    t = threading.Thread(target=suivre)
+    t.start()
+    try:
+        executer("cp", "-ax", "/.", CIBLE + "/")
+    finally:
+        fini.set()
+        t.join()
+
+
+def installer(disque, externe):
+    p_efi, p_sys = partition(disque, 2), partition(disque, 3)
+    progres(2, "Préparation du disque")
+    executer("sfdisk", "--wipe", "always", "--wipe-partitions", "always", disque, entree=(
+        "label: gpt\n"
+        "size=2MiB, type=21686148-6449-6E6F-744E-656564454649, name=AIR_BIOS\n"
+        "size=512MiB, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name=AIR_EFI\n"
+        "type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709, name=AIR_SYSTEME\n"))
+    executer("udevadm", "settle")
+    executer("mkfs.fat", "-F", "32", "-n", "AIR_EFI", p_efi)
+    executer("mkfs.btrfs", "-f", "-L", "AIR_SYSTEME", p_sys)
+    os.makedirs(CIBLE, exist_ok=True)
+    executer("mount", "-o", "compress=zstd:3,noatime", p_sys, CIBLE)
+
+    progres(10, "Copie des fichiers")
+    copier()
+    os.makedirs(CIBLE + "/boot/efi", exist_ok=True)
+    executer("mount", p_efi, CIBLE + "/boot/efi")
+
+    progres(76, "Réglages du système installé")
+    shutil.copy(max(glob.glob(CIBLE + "/usr/lib/modules/*/vmlinuz")), CIBLE + "/boot/vmlinuz-linux")
+    uuid = {p: sortie("blkid", "-s", "UUID", "-o", "value", p) for p in (p_efi, p_sys)}
+    ecrire("/etc/fstab", f"UUID={uuid[p_sys]} / btrfs rw,noatime,compress=zstd:3 0 0\nUUID={uuid[p_efi]} /boot/efi vfat umask=0077 0 2\n")
+    # ce qui n'a de sens qu'en session live
+    retirer("/etc/systemd/journald.conf.d/volatile-storage.conf", "/etc/systemd/logind.conf.d/do-not-suspend.conf",
+            "/etc/systemd/system/pacman-init.service", "/etc/systemd/system/multi-user.target.wants/pacman-init.service",
+            "/etc/systemd/system/etc-pacman.d-gnupg.mount", "/etc/systemd/system-generators/systemd-gpt-auto-generator",
+            "/usr/share/applications/air-configuration.desktop", "/etc/machine-id", "/var/lib/systemd/random-seed")
+    ecrire("/etc/mkinitcpio.conf.d/air-os.conf", "HOOKS=(base udev microcode modconf keyboard keymap consolefont plymouth block filesystems fsck)\n")
+    ecrire("/etc/mkinitcpio.d/linux.preset", 'ALL_kver="/boot/vmlinuz-linux"\nPRESETS=(\'default\')\ndefault_image="/boot/initramfs-linux.img"\n')
+    ecrire("/etc/polkit-1/rules.d/20-air-os.rules",
+           "// Connexion au Wi-Fi sans redemander le code PIN\n"
+           "polkit.addRule(function (action, subject) {\n"
+           "    if (action.id.indexOf(\"org.freedesktop.NetworkManager.\") === 0 && subject.isInGroup(\"wheel\") && subject.active && subject.local) return polkit.Result.YES;\n"
+           "});\n")
+    with open(CIBLE + "/etc/shadow", encoding="utf8") as f:
+        code = next((ligne.split(":")[1] for ligne in f if ligne.startswith(UTILISATEUR + ":")), "")
+    if code.startswith("$"):
+        # un code PIN existe : il protège l'ouverture de session et les droits d'administrateur
+        retirer("/etc/polkit-1/rules.d/10-air-os-live.rules")
+        ecrire("/etc/sudoers.d/10-air-os", "%wheel ALL=(ALL:ALL) ALL\n", 0o440)
+        with open(CIBLE + "/etc/plasmalogin.conf.d/air-os.conf", encoding="utf8") as f:
+            texte = f.read()
+        ecrire("/etc/plasmalogin.conf.d/air-os.conf", sans_ouverture_auto(texte))
+    executer("arch-chroot", CIBLE, "passwd", "-l", "root")  # sans mot de passe en live
+    executer("systemd-machine-id-setup", "--root=" + CIBLE)
+    ecrire("/etc/default/grub",
+           'GRUB_DEFAULT=0\nGRUB_TIMEOUT=2\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_DISTRIBUTOR="AIR OS 1 Bêta"\n'
+           'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0"\nGRUB_CMDLINE_LINUX=""\n'
+           "GRUB_GFXMODE=auto\nGRUB_GFXPAYLOAD_LINUX=keep\nGRUB_DISABLE_RECOVERY=true\nGRUB_DISABLE_OS_PROBER=true\n")
+
+    progres(80, "Préparation du démarrage")
+    executer("arch-chroot", CIBLE, "mkinitcpio", "-P")
+    progres(90, "Préparation du démarrage")
+    # emplacement standard : démarre sur tout PC, même si le disque change de machine
+    executer("arch-chroot", CIBLE, "grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--removable", "--no-nvram")
+    if os.path.isdir("/sys/firmware/efi") and not externe:
+        r = subprocess.run(["arch-chroot", CIBLE, "grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=AIR_OS"], capture_output=True)
+        if r.returncode:
+            print("NOTE entrée UEFI non ajoutée, le démarrage standard sera utilisé", flush=True)
+    executer("arch-chroot", CIBLE, "grub-install", "--target=i386-pc", disque)
+    executer("arch-chroot", CIBLE, "grub-mkconfig", "-o", "/boot/grub/grub.cfg")
+    progres(94, "Finitions")
+    executer("arch-chroot", CIBLE, "pacman-key", "--init")
+    executer("arch-chroot", CIBLE, "pacman-key", "--populate", "archlinux")
+    ecrire("/etc/air-os-installe", "1\n")
+
+
+def main():
+    if sys.argv[1:] == ["--disques"]:
+        print(json.dumps(disques()))
+        return
+    if os.geteuid() or not os.path.isdir("/run/archiso"):
+        raise SystemExit("L'installation se lance depuis l'ISO AIR OS.")
+    demande = json.load(sys.stdin)
+    choisi = next((x for x in disques() if x["chemin"] == demande.get("disque")), None)
+    if not choisi or demande.get("confirme") != choisi["chemin"]:
+        raise SystemExit("Disque introuvable, utilisé ou non confirmé. Rien n'a été effacé.")
+    if not choisi["assez"]:
+        raise SystemExit("Ce disque est trop petit : 12 Go minimum. Rien n'a été effacé.")
+    try:
+        installer(choisi["chemin"], choisi["externe"])
+        progres(98, "Finitions")
+        os.sync()
+    except (RuntimeError, OSError, ValueError) as e:
+        raise SystemExit("L'installation a échoué. " + str(e))
+    finally:
+        subprocess.run(["umount", "-R", CIBLE], capture_output=True)
+    progres(100, "Terminé")
+
+
+if __name__ == "__main__":
+    main()

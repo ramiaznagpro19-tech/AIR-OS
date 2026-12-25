@@ -17,7 +17,7 @@ concurrency:
 jobs:
   iso:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
 
@@ -46,7 +46,7 @@ jobs:
 
       - name: Essai reel, demarrage UEFI et BIOS
         id: essai
-        run: sudo bash scripts/essai/lancer.sh sortie/AIR-OS-1-x86_64.iso resultats
+        run: sudo bash scripts/essai/lancer.sh sortie/AIR-OS-1-Beta-x86_64.iso resultats
 
       - name: Captures et journaux sur la branche "essais"
         if: always()
@@ -66,17 +66,19 @@ jobs:
           tete=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
           if [[ $tete != "$GITHUB_SHA" ]]; then echo "::notice::Ancienne version, non publiée."; exit 0; fi
           cd sortie
-          taille=$(stat -c %s AIR-OS-1-x86_64.iso)
+          taille=$(stat -c %s AIR-OS-1-Beta-x86_64.iso)
           if (( taille >= 2147483648 )); then
             echo "::error::ISO de $taille octets : GitHub refuse les fichiers de 2 Gio ou plus."; exit 1
           fi
           cat > notes.md <<'N'
-          ISO démarrable pour PC (UEFI et BIOS), 64 bits. Démarrée et testée automatiquement avant publication.
+          ISO démarrable pour PC (UEFI et BIOS), 64 bits. Démarrée, installée et testée automatiquement avant publication.
 
-          **Installer sur une clé USB** : Rufus ou balenaEtcher, puis démarrer le PC dessus. Désactiver Secure Boot.
-          **Mode live** : rien n'est écrit sur le disque, et rien n'est gardé après l'arrêt.
-          8 Go de mémoire conseillés pour les .exe. Base : Arch Linux.
+          **Clé USB** : Rufus ou balenaEtcher, puis démarrer le PC dessus. Désactiver Secure Boot.
+          **Essayer** : rien n'est écrit sur le disque, et rien n'est gardé après l'arrêt.
+          **Installer** : choisir un disque à la fin de la configuration. ⚠️ Tout ce disque est effacé. 12 Go minimum, 25 Go conseillés.
+          Version bêta : ne pas y garder de fichiers importants sans copie. Base : Arch Linux.
           N
           sed -i 's/^          //' notes.md
-          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --target "$GITHUB_SHA" --prerelease --title "AIR OS 1" --notes-file notes.md
-          gh release upload v1.0 AIR-OS-1-x86_64.iso AIR-OS-1-x86_64.iso.sha256 --clobber
+          gh release view v1.0-beta >/dev/null 2>&1 || gh release create v1.0-beta --target "$GITHUB_SHA" --prerelease --title "AIR OS 1 Bêta" --notes-file notes.md
+          gh release edit v1.0-beta --notes-file notes.md
+          gh release upload v1.0-beta AIR-OS-1-Beta-x86_64.iso AIR-OS-1-Beta-x86_64.iso.sha256 --clobber

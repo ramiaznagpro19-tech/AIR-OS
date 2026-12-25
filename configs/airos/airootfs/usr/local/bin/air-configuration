@@ -8,9 +8,12 @@ import subprocess
 import sys
 import unicodedata
 
-from PyQt6.QtCore import QLocale, QObject, QProcess, QTimeZone, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
+from PyQt6.QtCore import QLocale, QProcess, QTimeZone, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
 from PyQt6.QtGui import QGuiApplication, QIcon
 from PyQt6.QtQml import QQmlApplicationEngine
+
+sys.path.insert(0, os.environ.get("AIR_COMMUN", "/usr/share/air-os/commun"))
+from air_commun import Fond, Reseau, detacher, executer  # noqa: E402
 
 DOSSIER = os.environ.get("AIR_CONFIGURATION", "/usr/share/air-os/configuration")
 TEMOIN = os.path.expanduser("~/.config/air-os-configure")
@@ -24,7 +27,9 @@ def config(fichier, groupe, cle, valeur):
     subprocess.run(["kwriteconfig6", "--notify", "--file", fichier, "--group", groupe, "--key", cle, valeur], check=True, timeout=20)
 
 
-class Outils(QObject):
+class Outils(Fond):
+    avancement = pyqtSignal(int)
+    disquesLus = pyqtSignal("QVariantList")
     fini = pyqtSignal(str)  # vide = réussi, sinon message
     auto = pyqtSignal(str)
 
@@ -49,14 +54,40 @@ class Outils(QObject):
     def fuseauActuel(self):
         return bytes(QTimeZone.systemTimeZoneId()).decode()
 
-    @pyqtSlot(result=bool)
-    def enLigne(self):
-        r = subprocess.run(["nmcli", "-t", "-f", "STATE", "general"], capture_output=True, text=True)
-        return r.stdout.startswith("connected")
+    @pyqtProperty(bool, constant=True)
+    def live(self):
+        return os.path.isdir("/run/archiso") or "AIR_ESSAI_LIVE" in os.environ
 
     @pyqtSlot()
-    def ouvrirReseau(self):
-        QProcess.startDetached("kcmshell6", ["kcm_networkmanagement"])
+    def lireDisques(self):
+        def travail():
+            try:
+                return json.loads(executer("pkexec", "/usr/local/bin/air-installer", "--disques")[1])
+            except ValueError:
+                return []
+        self.en_fond(travail, self.disquesLus.emit)
+
+    @pyqtSlot(str)
+    def installerSur(self, disque):
+        """Efface le disque choisi et y copie le système déjà configuré."""
+        p = self._processus = QProcess(self)
+        derniere = [""]
+
+        def lire():
+            for ligne in bytes(p.readAllStandardOutput()).decode("utf8", "replace").splitlines():
+                m = re.match(r"PROGRES (\d+)", ligne)
+                if m:
+                    self.avancement.emit(int(m[1]))
+
+        def termine(code, *_):
+            derniere[0] = bytes(p.readAllStandardError()).decode("utf8", "replace").strip()
+            self.fini.emit("" if code == 0 else derniere[0][-400:] or "L'installation a échoué.")
+        p.readyReadStandardOutput.connect(lire)
+        p.finished.connect(termine)
+        p.errorOccurred.connect(lambda _e: self.fini.emit("Impossible de lancer l'installation."))
+        p.start("pkexec", ["/usr/local/bin/air-installer"])
+        p.write(json.dumps({"disque": disque, "confirme": disque}).encode())
+        p.closeWriteChannel()
 
     def _locale(self, code):
         for essai in (QLocale(code).name(), code + "_" + code.upper()):
@@ -87,11 +118,14 @@ class Outils(QObject):
                 self.fini.emit(str(e)[-200:])
                 return
             self._relancer = choix["langue"] != self._langue_depart
-            self.fini.emit("")
+            if choix.get("disque"):
+                self.installerSur(choix["disque"])
+            else:
+                self.fini.emit("")
 
         p.finished.connect(termine)
         p.errorOccurred.connect(lambda _e: self.fini.emit("Impossible d'appliquer la configuration."))
-        p.start("sudo", ["-n", "/usr/local/bin/air-configurer-systeme"])
+        p.start("pkexec", ["/usr/local/bin/air-configurer-systeme"])
         p.write(demande.encode())
         p.closeWriteChannel()
 
@@ -115,14 +149,17 @@ class Outils(QObject):
     def terminer(self):
         # une autre langue ne s'applique au bureau qu'à l'ouverture de session
         if self._relancer:
-            QProcess.startDetached("busctl", ["--user", "call", "org.kde.Shutdown", "/Shutdown", "org.kde.Shutdown", "logout"])
+            detacher("busctl", "--user", "call", "org.kde.Shutdown", "/Shutdown", "org.kde.Shutdown", "logout")
         QGuiApplication.quit()
+
+    @pyqtSlot()
+    def redemarrer(self):
+        executer("systemctl", "reboot")
 
 
 def main():
     if "--demarrage" in sys.argv and os.path.exists(TEMOIN):
         return 0
-    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     app = QGuiApplication(sys.argv)
     app.setApplicationName("air-configuration")
     app.setApplicationDisplayName("AIR OS")
@@ -131,6 +168,8 @@ def main():
     outils = Outils()
     moteur = QQmlApplicationEngine()
     moteur.rootContext().setContextProperty("outils", outils)
+    reseau = Reseau()
+    moteur.rootContext().setContextProperty("reseau", reseau)
     moteur.load(QUrl.fromLocalFile(DOSSIER + "/Configuration.qml"))
     if not moteur.rootObjects():
         return 1

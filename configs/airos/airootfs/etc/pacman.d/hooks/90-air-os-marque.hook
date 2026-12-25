@@ -1,9 +1,10 @@
 [Trigger]
 Operation = Install
 Operation = Upgrade
-Type = Package
-Target = filesystem
-Target = lsb-release
+Type = Path
+Target = usr/share/applications/*.desktop
+Target = usr/lib/os-release
+Target = etc/lsb-release
 
 [Action]
 Description = Identite AIR OS...

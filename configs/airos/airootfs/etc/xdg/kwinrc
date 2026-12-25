@@ -1,3 +1,6 @@
+[Windows]
+FocusStealingPreventionLevel=0
+
 [Plugins]
 blurEnabled=true
 

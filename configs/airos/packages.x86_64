@@ -15,6 +15,8 @@ plymouth
 sudo
 nano
 arch-install-scripts
+grub
+zram-generator
 squashfs-tools
 xdg-utils
 xdg-user-dirs
@@ -38,6 +40,7 @@ pipewire-alsa
 pipewire-pulse
 pipewire-jack
 wireplumber
+rtkit
 sof-firmware
 alsa-ucm-conf
 # --- bureau ---
@@ -67,6 +70,7 @@ xorg-xwayland
 qt6-svg
 qt6-wayland
 iio-sensor-proxy
+brightnessctl
 print-manager
 cups
 # --- apparence et parametres AIR OS ---
@@ -76,6 +80,7 @@ inter-font
 noto-fonts
 noto-fonts-emoji
 wqy-microhei
+ttf-baekmuk
 # --- applications ---
 dolphin
 konsole

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
-# AIR OS 1 - profil archiso (base Arch Linux)
+# AIR OS 1 Beta - profil archiso (base Arch Linux)
 
 iso_name="AIR-OS"
-iso_label="AIR_OS_1"
+iso_label="AIR_OS_1_BETA"
 iso_publisher="AIR OS <https://github.com/ramiaznagpro19-tech/AIR-OS>"
-iso_application="AIR OS 1"
-iso_version="1"
+iso_application="AIR OS 1 Beta"
+iso_version="1-Beta"
 install_dir="airos"
 buildmodes=('iso')
 bootmodes=('bios.syslinux'
@@ -25,5 +25,6 @@ file_permissions=(
   ["/usr/local/bin/air-parametres"]="0:0:755"
   ["/usr/local/bin/air-configuration"]="0:0:755"
   ["/usr/local/bin/air-configurer-systeme"]="0:0:755"
+  ["/usr/local/bin/air-installer"]="0:0:755"
   ["/usr/local/bin/air-os-marque"]="0:0:755"
 )

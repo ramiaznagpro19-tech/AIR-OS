@@ -6,7 +6,7 @@ AIR OS
    :width: 240
    :alt: AIR OS
 
-**AIR OS 1** : bureau de style Fluent, application Paramètres, programmes Windows (Proton) et Linux
+**AIR OS 1 Bêta** : bureau de style Fluent, application Paramètres, programmes Windows (Proton) et Linux
 (AppImage, ``.run``, binaires). Base : Arch Linux.
 
 * ISO : page *Releases* du dépôt.

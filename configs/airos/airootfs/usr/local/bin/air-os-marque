@@ -1,11 +1,12 @@
-#!/bin/sh
-# Ecrit l'identite du systeme. ID_LIKE=arch garde la compatibilite des outils Arch.
+#!/bin/bash
+# Identite d'AIR OS : nom du systeme, noms et icones des applications.
+# Relance par pacman apres chaque mise a jour. ID_LIKE=arch garde la compatibilite des outils Arch.
 cat > /usr/lib/os-release <<'F'
 NAME="AIR OS"
-PRETTY_NAME="AIR OS 1"
+PRETTY_NAME="AIR OS 1 Bêta"
 ID=airos
 ID_LIKE=arch
-VERSION="1"
+VERSION="1 Bêta"
 VERSION_ID=1
 BUILD_ID=rolling
 ANSI_COLOR="38;2;0;120;212"
@@ -14,7 +15,40 @@ SUPPORT_URL="https://github.com/ramiaznagpro19-tech/AIR-OS"
 LOGO=air-os
 F
 [ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
-printf 'AIR OS 1 \\r (\\l)\n\n' > /etc/issue
+printf 'AIR OS 1 Beta \\r (\\l)\n\n' > /etc/issue
 if [ -f /etc/lsb-release ]; then
-    printf 'DISTRIB_ID="AIR OS"\nDISTRIB_RELEASE="1"\nDISTRIB_DESCRIPTION="AIR OS 1"\n' > /etc/lsb-release
+    printf 'DISTRIB_ID="AIR OS"\nDISTRIB_RELEASE="1"\nDISTRIB_DESCRIPTION="AIR OS 1 Bêta"\n' > /etc/lsb-release
 fi
+
+D=/usr/share/applications
+# fichier|icone|nom francais|nom anglais (noms vides : garder ceux d'origine)
+while IFS='|' read -r f icone fr en; do
+    [ -f "$D/$f.desktop" ] || { [ -n "${AIR_VERIFIER:-}" ] && echo "absent : $f"; continue; }
+    sed -i "0,/^Icon=/s/^Icon=.*/Icon=air-$icone/" "$D/$f.desktop"
+    [ -z "$fr" ] || sed -i -e '/^\[Desktop Action/,$!{/^Name\[/d;s/^Name=.*/Name='"$en"'\nName[fr]='"$fr"'/}' "$D/$f.desktop"
+done <<'F'
+org.kde.dolphin|fichiers|Fichiers|Files
+org.kde.konsole|terminal|Terminal|Terminal
+org.kde.kate|editeur|Éditeur de texte|Text Editor
+org.kde.gwenview|photos|Photos|Photos
+org.kde.spectacle|capture|Capture d'écran|Screenshot
+org.kde.okular|pdf|Lecteur PDF|PDF Reader
+org.kde.kcalc|calculatrice|Calculatrice|Calculator
+org.kde.discover|magasin|Magasin|Store
+org.kde.ark|archives|Archives|Archives
+org.kde.partitionmanager|disques|Disques|Disks
+org.kde.plasma-systemmonitor|taches|Gestionnaire des tâches|Task Manager
+kcm_printer_manager|imprimantes||
+firefox|firefox||
+vlc|vlc||
+steam|steam||
+F
+# outils techniques caches du menu Demarrer (les Parametres AIR OS remplacent la configuration d'origine)
+for f in assistant designer linguist qdbusviewer qv4l2 qvidcap lstopo kvantummanager systemsettings org.kde.kmenuedit \
+    org.kde.kinfocenter org.kde.plasma.emojier bssh org.kde.kwrite cups xgps xgpsspeed org.kde.drkonqi.coredump.gui; do
+    [ -f "$D/$f.desktop" ] && ! grep -q '^NoDisplay=true' "$D/$f.desktop" && sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$D/$f.desktop"
+done
+for f in "$D"/*vkcube*.desktop; do
+    [ -f "$f" ] && ! grep -q '^NoDisplay=true' "$f" && sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$f"
+done
+exit 0

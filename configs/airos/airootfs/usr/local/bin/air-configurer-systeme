@@ -1,7 +1,8 @@
 #!/usr/bin/python3
-"""Applique au système les choix de la configuration AIR OS (lancé avec sudo, JSON sur l'entrée)."""
+"""Applique des réglages au système (lancé avec pkexec, JSON sur l'entrée). Seules les clés présentes sont changées."""
 import json
 import os
+import pwd
 import re
 import subprocess
 import sys
@@ -13,38 +14,46 @@ def executer(*cmd, entree=None):
         raise SystemExit(f"{cmd[0]} : {(r.stderr or r.stdout).strip()[-200:]}")
 
 
-def main():
-    c = json.load(sys.stdin)
-    utilisateur = os.environ.get("SUDO_USER", "air")
-    if not re.fullmatch(r"[a-z]{2,3}_[A-Z]{2}(@[a-z]+)?", c["locale"]) or not os.path.isfile("/usr/share/i18n/locales/" + c["locale"]):
+def verifier(c):
+    if "locale" in c and (not re.fullmatch(r"[a-z]{2,3}_[A-Z]{2}(@[a-z]+)?", c["locale"]) or not os.path.isfile("/usr/share/i18n/locales/" + c["locale"])):
         raise SystemExit("langue inconnue")
-    if not re.fullmatch(r"[a-z]+", c["clavier"]) or not re.fullmatch(r"[a-z0-9_-]*", c["variante"]):
+    if "clavier" in c and (not re.fullmatch(r"[a-z]+", c["clavier"]) or not re.fullmatch(r"[a-z0-9_-]*", c.get("variante", ""))):
         raise SystemExit("clavier inconnu")
-    if not re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?", c["hote"]) or len(c["hote"]) > 63:
+    if "hote" in c and (not re.fullmatch(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?", c["hote"]) or len(c["hote"]) > 63):
         raise SystemExit("nom d'appareil invalide")
-    if ".." in c["fuseau"] or not os.path.isfile("/usr/share/zoneinfo/" + c["fuseau"]):
+    if "fuseau" in c and (not re.fullmatch(r"[A-Za-z0-9_+/-]+", c["fuseau"]) or not os.path.isfile("/usr/share/zoneinfo/" + c["fuseau"])):
         raise SystemExit("fuseau inconnu")
-    if c["pin"] and not re.fullmatch(r"[0-9]{4,8}", c["pin"]):
+    if c.get("pin") and not re.fullmatch(r"[0-9]{4,8}", c["pin"]):
         raise SystemExit("code PIN invalide")
 
-    ligne = c["locale"] if "@" not in c["locale"] else c["locale"].split("@")[0]
-    suffixe = c["locale"][len(ligne):]
-    voulue = f"{ligne}.UTF-8{suffixe}"
-    generees = subprocess.run(["locale", "-a"], text=True, capture_output=True).stdout.lower()
-    if f"{ligne}.utf8{suffixe}".lower() not in generees:
+
+def langue(locale):
+    base, _, modif = locale.partition("@")
+    voulue = locale if modif else base + ".UTF-8"
+    generees = subprocess.run(["locale", "-a"], text=True, capture_output=True).stdout.lower().split()
+    if (locale if modif else base + ".utf8").lower() not in generees:
         with open("/etc/locale.gen", "a", encoding="utf8") as f:
-            f.write(f"{voulue if not suffixe else c['locale']} UTF-8\n")
+            f.write(voulue + " UTF-8\n")
         executer("locale-gen")
-        if suffixe:
-            voulue = c["locale"]
     executer("localectl", "set-locale", "LANG=" + voulue)
-    executer("localectl", "--no-convert", "set-x11-keymap", c["clavier"], "", c["variante"])
-    executer("hostnamectl", "set-hostname", "--static", c["hote"])
-    executer("hostnamectl", "set-hostname", "--pretty", c["nom"])
-    executer("timedatectl", "set-timezone", c["fuseau"])
-    if c["pin"]:
-        executer("chpasswd", entree=f"{utilisateur}:{c['pin']}\n")
-    print(voulue)
+    return voulue
+
+
+def main():
+    c = json.load(sys.stdin)
+    verifier(c)
+    uid = int(os.environ.get("PKEXEC_UID", os.environ.get("SUDO_UID", 1000)))
+    if "locale" in c:
+        print(langue(c["locale"]))
+    if "clavier" in c:
+        executer("localectl", "--no-convert", "set-x11-keymap", c["clavier"], "", c.get("variante", ""))
+    if "hote" in c:
+        executer("hostnamectl", "set-hostname", "--static", c["hote"])
+        executer("hostnamectl", "set-hostname", "--pretty", c.get("nom", c["hote"]))
+    if "fuseau" in c:
+        executer("timedatectl", "set-timezone", c["fuseau"])
+    if c.get("pin"):
+        executer("chpasswd", entree=f"{pwd.getpwuid(uid).pw_name}:{c['pin']}\n")
 
 
 main()

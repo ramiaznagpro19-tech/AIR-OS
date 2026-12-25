@@ -1,15 +1,22 @@
 #!/usr/bin/python3
 """Paramètres AIR OS : interface Fluent, réglages rapides et accès aux modules système."""
 import glob
+import json
 import os
+import re
 import shutil
 import socket
 import subprocess
 import sys
+import unicodedata
 
-from PyQt6.QtCore import QObject, QProcess, QTimer, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
-from PyQt6.QtGui import QGuiApplication, QIcon
+from PyQt6.QtCore import QLocale, QProcess, QTimer, QTimeZone, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
+from PyQt6.QtGui import QIcon
 from PyQt6.QtQml import QQmlApplicationEngine
+from PyQt6.QtWidgets import QApplication
+
+sys.path.insert(0, os.environ.get("AIR_COMMUN", "/usr/share/air-os/commun"))
+from air_commun import Fond, Reseau, administrateur, detacher, executer  # noqa: E402
 
 DOSSIER = os.environ.get("AIR_PARAMETRES", "/usr/share/air-os/parametres")
 MODULES = "/usr/lib/qt6/plugins/plasma/kcms"
@@ -34,8 +41,42 @@ def lire(chemin, cle):
     return ""
 
 
-class Systeme(QObject):
+def lire_etat():
+    """Valeurs réelles du matériel. Une clé absente ou nulle : réglage indisponible sur cet appareil."""
+    e = {"volume": -1, "muet": False, "luminosite": -1, "batterie": -1, "profil": "", "bluetooth": -1, "ecran": None}
+    m = re.search(r"Volume: ([\d.]+)(.*MUTED)?", executer("wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@")[1])
+    if m:
+        e["volume"], e["muet"] = round(float(m[1]) * 100), bool(m[2])
+    if glob.glob("/sys/class/backlight/*"):
+        c = executer("brightnessctl", "-m", "-c", "backlight")[1].split(",")
+        if len(c) > 3 and c[3].rstrip("%").isdigit():
+            e["luminosite"] = int(c[3].rstrip("%"))
+    for b in sorted(glob.glob("/sys/class/power_supply/BAT*/capacity")):
+        with open(b, encoding="utf8") as f:
+            e["batterie"] = int(f.read().strip() or 0)
+        break
+    e["profil"] = "".join(re.findall(r'"(.*)"', executer("busctl", "get-property", "net.hadess.PowerProfiles", "/net/hadess/PowerProfiles", "net.hadess.PowerProfiles", "ActiveProfile")[1]))
+    if glob.glob("/sys/class/bluetooth/hci*"):
+        e["bluetooth"] = int("Powered: yes" in executer("bluetoothctl", "show", delai=5)[1])
+    try:
+        ecrans = [o for o in json.loads(executer("kscreen-doctor", "-j")[1])["outputs"] if o.get("enabled") and o.get("connected")]
+        o = ecrans[0]
+        modes, vus = [], set()
+        for mode in sorted(o["modes"], key=lambda x: (-x["size"]["width"] * x["size"]["height"], -x["refreshRate"])):
+            taille = f'{mode["size"]["width"]} × {mode["size"]["height"]}'
+            if taille not in vus or mode["id"] == o["currentModeId"]:
+                modes = [x for x in modes if x["texte"] != taille]
+                vus.add(taille)
+                modes.append({"id": mode["id"], "texte": taille, "hertz": round(mode["refreshRate"])})
+        e["ecran"] = {"nom": o["name"], "modes": modes, "mode": o["currentModeId"], "echelle": round(o.get("scale", 1) * 100), "rotation": o.get("rotation", 1)}
+    except (ValueError, KeyError, IndexError, TypeError):
+        pass
+    return e
+
+
+class Systeme(Fond):
     change = pyqtSignal()
+    info = pyqtSignal(str)
     erreur = pyqtSignal(str)
 
     def __init__(self):
@@ -45,6 +86,11 @@ class Systeme(QObject):
         self._tactile = bool(self._config("kwinrc", "Wayland", "InputMethod"))
         self._proton = False
         self._taches = {}
+        self._etat = {"volume": -1, "muet": False, "luminosite": -1, "batterie": -1, "profil": "", "bluetooth": -1, "ecran": None}
+        self._lecture = False
+        with open(os.environ.get("AIR_CONFIGURATION", "/usr/share/air-os/configuration") + "/donnees.json", encoding="utf8") as f:
+            d = json.load(f)
+        self._listes = {"claviers": d["claviers"], "langues": d["langues"]}
         self._minuteur = QTimer(self, interval=4000, timeout=self._actualiser)
         self._minuteur.start()
         self._actualiser()
@@ -59,6 +105,143 @@ class Systeme(QObject):
         if proton != self._proton:
             self._proton = proton
             self.change.emit()
+        self.relire()
+
+    @pyqtSlot()
+    def relire(self):
+        if self._lecture:
+            return
+        self._lecture = True
+
+        def suite(e):
+            self._lecture = False
+            if e != self._etat:
+                self._etat = e
+                self.change.emit()
+        self.en_fond(lire_etat, suite)
+
+    def _regler(self, *cmd):
+        """Réglage rapide en arrière-plan ; l'erreur est affichée."""
+        def suite(r):
+            if r[0]:
+                self.erreur.emit("Ce réglage n'a pas pu être appliqué. " + (r[2] or r[1])[-160:])
+            self.relire()
+        self.en_fond(lambda: executer(*cmd), suite)
+
+    def _administrer(self, nom, demande, message):
+        if nom in self._taches:
+            return
+        self._taches[nom] = True
+        self.change.emit()
+
+        def suite(r):
+            self._taches.pop(nom, None)
+            if r[0] == 126:
+                self.erreur.emit("Action annulée.")
+            elif r[0]:
+                self.erreur.emit("Ce réglage n'a pas pu être appliqué. " + r[2][-160:])
+            else:
+                self.info.emit(message)
+            self.change.emit()
+        self.en_fond(lambda: administrateur(demande), suite)
+
+    @pyqtProperty("QVariant", notify=change)
+    def etat(self):
+        return self._etat
+
+    @pyqtProperty("QVariant", constant=True)
+    def listes(self):
+        zones = sorted(z for z in (bytes(z).decode() for z in QTimeZone.availableTimeZoneIds()) if "/" in z and not z.startswith(("Etc/", "SystemV/")))
+        return {**self._listes, "fuseaux": zones}
+
+    @pyqtProperty(str, notify=change)
+    def fuseau(self):
+        return os.path.realpath("/etc/localtime").partition("zoneinfo/")[2]
+
+    @pyqtProperty(str, notify=change)
+    def clavier(self):
+        x = self._config("kxkbrc", "Layout", "LayoutList").split(",")[0]
+        v = self._config("kxkbrc", "Layout", "VariantList").split(",")[0]
+        return x + (":" + v if v else "")
+
+    @pyqtProperty(str, constant=True)
+    def langue(self):
+        return os.environ.get("LANG", "fr")[:2]
+
+    @pyqtProperty(bool, constant=True)
+    def live(self):
+        return os.path.isdir("/run/archiso")
+
+    @pyqtSlot(int)
+    def reglerVolume(self, v):
+        self._regler("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{max(0, min(100, v))}%")
+
+    @pyqtSlot(bool)
+    def couperSon(self, muet):
+        self._regler("wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "1" if muet else "0")
+
+    @pyqtSlot(int)
+    def reglerLuminosite(self, v):
+        self._regler("brightnessctl", "-c", "backlight", "set", f"{max(2, min(100, v))}%")
+
+    @pyqtSlot(str)
+    def choisirProfil(self, nom):
+        self._regler("busctl", "set-property", "net.hadess.PowerProfiles", "/net/hadess/PowerProfiles", "net.hadess.PowerProfiles", "ActiveProfile", "s", nom)
+
+    @pyqtSlot(bool)
+    def activerBluetooth(self, actif):
+        self._regler("bluetoothctl", "power", "on" if actif else "off")
+
+    @pyqtSlot(str, str)
+    def reglerEcran(self, cle, valeur):
+        if self._etat["ecran"]:
+            self._regler("kscreen-doctor", f"output.{self._etat['ecran']['nom']}.{cle}.{valeur}")
+
+    @pyqtSlot(str)
+    def choisirFuseau(self, zone):
+        self._administrer("fuseau", {"fuseau": zone}, "Fuseau horaire changé.")
+
+    @pyqtSlot(str)
+    def choisirClavier(self, x):
+        disposition, _, variante = x.partition(":")
+        for cle, valeur in (("Use", "true"), ("LayoutList", disposition), ("VariantList", variante)):
+            executer("kwriteconfig6", "--notify", "--file", "kxkbrc", "--group", "Layout", "--key", cle, valeur)
+        executer("busctl", "--user", "emit", "/Layouts", "org.kde.keyboard", "reloadConfig")
+        self._administrer("clavier", {"clavier": disposition, "variante": variante}, "Clavier changé.")
+
+    @pyqtSlot(str)
+    def choisirLangue(self, code):
+        locale = next((n for n in (QLocale(code).name(), code + "_" + code.upper()) if os.path.isfile("/usr/share/i18n/locales/" + n)), None)
+        if not locale:
+            self.erreur.emit("Cette langue n'est pas disponible.")
+            return
+        executer("kwriteconfig6", "--file", "plasma-localerc", "--group", "Formats", "--key", "LANG", locale + ".UTF-8")
+        executer("kwriteconfig6", "--file", "plasma-localerc", "--group", "Translations", "--key", "LANGUAGE", locale)
+        self._administrer("langue", {"locale": locale}, "Langue changée. Elle s'appliquera à la prochaine ouverture de session.")
+
+    @pyqtSlot(str)
+    def renommer(self, nom):
+        nom = nom.strip()
+        hote = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode().lower()).strip("-")
+        if not hote:
+            self.erreur.emit("Ce nom ne convient pas. Utilisez au moins une lettre.")
+            return
+        self._administrer("nom", {"hote": hote, "nom": nom}, "Appareil renommé.")
+
+    @pyqtSlot(str)
+    def changerPin(self, code):
+        if not re.fullmatch(r"[0-9]{4,8}", code):
+            self.erreur.emit("Le code PIN doit contenir 4 à 8 chiffres.")
+            return
+        self._administrer("pin", {"pin": code}, "Code PIN enregistré.")
+
+    @pyqtSlot()
+    def refaireConfiguration(self):
+        try:
+            os.remove(os.path.expanduser("~/.config/air-os-configure"))
+        except FileNotFoundError:
+            pass
+        detacher("air-configuration")
 
     def _lancer(self, nom, cmd, fini=None):
         """Lance une commande ; signale l'échec au lieu de se taire."""
@@ -86,14 +269,14 @@ class Systeme(QObject):
         p.start(cmd[0], cmd[1:])
 
     # --- informations
-    @pyqtProperty(str, constant=True)
+    @pyqtProperty(str, notify=change)
     def appareil(self):
         return socket.gethostname()
 
     @pyqtProperty(str, constant=True)
     def version(self):
         nom = lire("/etc/os-release", "PRETTY_NAME")
-        return nom if nom.startswith("AIR OS") else "AIR OS 1"
+        return nom if nom.startswith("AIR OS") else "AIR OS 1 Bêta"
 
     @pyqtProperty("QVariantList", constant=True)
     def details(self):
@@ -140,11 +323,10 @@ class Systeme(QObject):
 
     @pyqtSlot(str)
     def ouvrir(self, module):
-        if module.startswith("app:"):
-            ok = QProcess.startDetached(module[4:], [])
+        ok = detacher(module[4:]) if module.startswith("app:") else detacher("kcmshell6", module)
+        if ok:
+            self.info.emit("Ouverture…")
         else:
-            ok = QProcess.startDetached("kcmshell6", [module])
-        if not (ok[0] if isinstance(ok, tuple) else ok):
             self.erreur.emit("Impossible d'ouvrir ce réglage.")
 
     @pyqtSlot(bool)
@@ -152,7 +334,7 @@ class Systeme(QObject):
         def fini(ok):
             if ok:
                 self._sombre = sombre
-                QProcess.startDetached("busctl", ["--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure"])
+                detacher("busctl", "--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure")
         self._lancer("theme", ["plasma-apply-lookandfeel", "--apply", "org.airos." + ("sombre" if sombre else "clair")], fini)
 
     @pyqtSlot(str)
@@ -180,19 +362,20 @@ class Systeme(QObject):
 
     @pyqtSlot(QUrl)
     def lancerProgramme(self, fichier):
-        QProcess.startDetached("air-run", [fichier.toLocalFile()])
+        detacher("air-run", fichier.toLocalFile())
 
 
 def main():
-    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
-    app = QGuiApplication(sys.argv)
+    app = QApplication(sys.argv)
     app.setApplicationName("air-parametres")
     app.setApplicationDisplayName("Paramètres")
     app.setDesktopFileName("air-parametres")
-    app.setWindowIcon(QIcon.fromTheme("systemsettings"))
+    app.setWindowIcon(QIcon.fromTheme("air-parametres"))
     systeme = Systeme()
     moteur = QQmlApplicationEngine()
     moteur.rootContext().setContextProperty("systeme", systeme)
+    reseau = Reseau()
+    moteur.rootContext().setContextProperty("reseau", reseau)
     page = next((a[7:] for a in sys.argv[1:] if a.startswith("--page=")), "accueil")
     moteur.rootContext().setContextProperty("pageInitiale", page)
     moteur.load(QUrl.fromLocalFile(DOSSIER + "/Parametres.qml"))
